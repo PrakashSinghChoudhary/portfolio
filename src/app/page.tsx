@@ -108,6 +108,30 @@ const PROJECTS: Project[] = [
     displayUrl: "github.com/.../learn-go",
     ctaText: "Explore Curriculum ↗",
   },
+  {
+    id: "supertrend-trading",
+    title: "Supertrend Options Seller",
+    tagline: "Automated Algorithmic Options-Selling Engine with Zerodha Kite Connect v5",
+    description:
+      "A production-grade algorithmic options-selling engine built with TypeScript, Node.js, and Zerodha Kite Connect v5. Calculates Wilder's RMA Supertrend (7, 3) across closed 5-minute candles to dynamically resolve nearest-expiry At-The-Money (ATM) index options (NIFTY/BANKNIFTY/SENSEX), executing automated flip/reversal lifecycle orders with complete-fill verification, market protection, and 15:20 IST EOD square-offs.",
+    category: "Backend",
+    tags: [
+      "TypeScript",
+      "Node.js",
+      "Zerodha Kite v5",
+      "Algorithmic Trading",
+      "Options Selling",
+      "Technical Analysis",
+      "Scheduling",
+    ],
+    link: "https://github.com/PrakashSinghChoudhary/supertrend-trading",
+    github: "https://github.com/PrakashSinghChoudhary/supertrend-trading",
+    stats: "Supertrend (7, 3) • 5m Candles • 15:20 IST EOD",
+    previewType: "terminal",
+    badge: "Algo Trading Engine",
+    displayUrl: "github.com/.../supertrend-trading",
+    ctaText: "Explore Architecture ↗",
+  },
 ];
 
 const ARTICLES: ArticleLink[] = [
@@ -574,53 +598,85 @@ export default function Home() {
                             )}
                           </div>
                         ) : (
-                          /* Terminal / Go Concurrency Preview */
+                          /* Terminal / Code Preview */
                           <div className="relative h-full w-full overflow-hidden rounded-lg border border-(--border) bg-(--bg) p-3 text-left font-mono text-[10.5px] leading-[1.6] flex flex-col justify-between shadow-xs">
                             {/* Code Header Bar */}
                             <div className="flex items-center justify-between border-b pb-1.5 text-[10px] border-(--border) text-(--text-3)">
                               <span className="text-(--text-2) font-medium truncate max-w-[190px]">
-                                11. Goroutines / channels.go
+                                {project.id === "supertrend-trading"
+                                  ? "strategy/supertrend.ts"
+                                  : "11. Goroutines / channels.go"}
                               </span>
                               <span className="rounded border px-1.5 py-0.2 text-[9px] font-semibold border-(--border-strong) bg-(--bg-2) text-(--text)">
-                                Go 1.24
+                                {project.id === "supertrend-trading" ? "TypeScript" : "Go 1.24"}
                               </span>
                             </div>
 
                             {/* Code Block Snippet */}
-                            <div className="py-1.5 space-y-0.5 text-[10px] sm:text-[11px] overflow-hidden text-(--text-2)">
-                              <div>
-                                <span className="text-(--text-3)">package</span>{" "}
-                                <span className="text-(--text) font-semibold">main</span>
+                            {project.id === "supertrend-trading" ? (
+                              <div className="py-1.5 space-y-0.5 text-[10px] sm:text-[11px] overflow-hidden text-(--text-2)">
+                                <div>
+                                  <span className="text-(--text-3)">const</span>{" "}
+                                  <span className="text-(--text) font-semibold">signal</span> ={" "}
+                                  <span className="text-(--text) font-semibold">evaluateSupertrend</span>(candles, 7, 3);
+                                </div>
+                                <div>
+                                  <span className="text-(--text-3)">if</span> (signal.trend ==={" "}
+                                  <span className="text-(--text-3)">&quot;GREEN&quot;</span>) &#123;
+                                </div>
+                                <div className="pl-3.5 text-(--text-3)">
+                                  <span className="text-(--text-3)">const</span> strike = resolveATM(spot,{" "}
+                                  <span className="text-(--text-3)">&quot;PE&quot;</span>);
+                                </div>
+                                <div className="pl-3.5 text-(--text)">
+                                  <span className="text-(--text-3)">await</span> kite.placeOrder(&#123;
+                                </div>
+                                <div className="pl-7 text-(--text-2)">
+                                  symbol: strike, txn: <span className="text-(--text-3)">&quot;SELL&quot;</span>
+                                </div>
+                                <div className="pl-3.5 text-(--text)">&#125;);</div>
+                                <div>&#125;</div>
                               </div>
-                              <div>
-                                <span className="text-(--text-3)">func</span>{" "}
-                                <span className="text-(--text) font-semibold">prepareDrink</span>(ch{" "}
-                                <span className="text-(--text-3)">chan</span> string) &#123;
+                            ) : (
+                              <div className="py-1.5 space-y-0.5 text-[10px] sm:text-[11px] overflow-hidden text-(--text-2)">
+                                <div>
+                                  <span className="text-(--text-3)">package</span>{" "}
+                                  <span className="text-(--text) font-semibold">main</span>
+                                </div>
+                                <div>
+                                  <span className="text-(--text-3)">func</span>{" "}
+                                  <span className="text-(--text) font-semibold">prepareDrink</span>(ch{" "}
+                                  <span className="text-(--text-3)">chan</span> string) &#123;
+                                </div>
+                                <div className="pl-3.5 text-(--text-3)">
+                                  ch &lt;- &quot;Latte ready&quot;
+                                </div>
+                                <div>&#125;</div>
+                                <div className="pt-0.5">
+                                  <span className="text-(--text-3)">func</span>{" "}
+                                  <span className="text-(--text) font-semibold">main</span>() &#123;
+                                </div>
+                                <div className="pl-3.5">
+                                  ch := <span className="text-(--text-3)">make</span>(
+                                  <span className="text-(--text-3)">chan</span> string)
+                                </div>
+                                <div className="pl-3.5 text-(--text)">
+                                  <span className="text-(--text-3)">go</span> prepareDrink(ch)
+                                </div>
+                                <div className="pl-3.5">
+                                  order := &lt;-ch
+                                </div>
+                                <div>&#125;</div>
                               </div>
-                              <div className="pl-3.5 text-(--text-3)">
-                                ch &lt;- &quot;Latte ready&quot;
-                              </div>
-                              <div>&#125;</div>
-                              <div className="pt-0.5">
-                                <span className="text-(--text-3)">func</span>{" "}
-                                <span className="text-(--text) font-semibold">main</span>() &#123;
-                              </div>
-                              <div className="pl-3.5">
-                                ch := <span className="text-(--text-3)">make</span>(
-                                <span className="text-(--text-3)">chan</span> string)
-                              </div>
-                              <div className="pl-3.5 text-(--text)">
-                                <span className="text-(--text-3)">go</span> prepareDrink(ch)
-                              </div>
-                              <div className="pl-3.5">
-                                order := &lt;-ch
-                              </div>
-                              <div>&#125;</div>
-                            </div>
+                            )}
 
                             {/* Bottom Chapter Bar */}
                             <div className="border-t pt-1.5 flex items-center justify-between text-[9.5px] border-(--border) text-(--text-3)">
-                              <span>11 Chapters • 40+ Labs</span>
+                              <span>
+                                {project.id === "supertrend-trading"
+                                  ? "5m Candles • 15:20 IST EOD"
+                                  : "11 Chapters • 40+ Labs"}
+                              </span>
                               <span className="text-(--text) group-hover/preview:underline font-medium">
                                 Inspect Code ↗
                               </span>
