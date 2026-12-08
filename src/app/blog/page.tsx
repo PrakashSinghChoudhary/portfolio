@@ -229,9 +229,9 @@ const POSTS: Post[] = [
     isoDate: "2026-12-08",
     tag: "DSA",
     topicGroup: "Data Structures & Algorithms",
-    title: "Big O Notation in Java: Time, Space & Bounds",
+    title: "Big O Notation: Time, Space & Bounds",
     excerpt:
-      "Learn how to compare algorithms mathematically in Java using Time and Space Complexity—plus visual breakdowns of Omega (Ω), Theta (Θ), and why Big O always means worst case.",
+      "Learn how to compare algorithms mathematically using Time and Space Complexity—plus visual breakdowns of Omega (Ω), Theta (Θ), and why Big O always means worst case.",
     read: "08 MIN",
     href: "/blog/data-structures-and-algorithms/big-o",
   },

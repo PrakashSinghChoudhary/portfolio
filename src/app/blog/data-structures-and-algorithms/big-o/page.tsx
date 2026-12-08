@@ -64,9 +64,9 @@ export default function BigONotationPage() {
               text="DSA in Java • Complexity Analysis"
               timeToRead="08 MINS"
             />
-            <ArticleTitle title="Big O Notation in Java: Time, Space &amp; Bounds" />
+            <ArticleTitle title="Big O Notation: Time, Space &amp; Bounds" />
             <ArticleDescription
-              content="A beginner-friendly introduction to Big O in Java. Learn how to compare two algorithms mathematically using Time and Space Complexity—and master Omega (Ω), Theta (Θ), and Big O (O)."
+              content="A beginner-friendly introduction to Big O. Learn how to compare two algorithms mathematically using Time and Space Complexity—and master Omega (Ω), Theta (Θ), and Big O (O)."
             />
             <Author date={date} />
           </div>
@@ -266,11 +266,10 @@ export default function BigONotationPage() {
                 return (
                   <div
                     key={val}
-                    className={`rounded-lg border p-2.5 text-center font-mono ${
-                      isBest || isAvg || isWorst
+                    className={`rounded-lg border p-2.5 text-center font-mono ${isBest || isAvg || isWorst
                         ? "border-2 border-(--text) bg-(--bg) shadow-xs"
                         : "border-(--border) bg-(--bg)/60 text-(--text-3)"
-                    }`}
+                      }`}
                   >
                     <div className="text-[16px] font-semibold text-(--text)">
                       {val}
