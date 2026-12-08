@@ -283,10 +283,22 @@ const POSTS: Post[] = [
     read: "04 MIN",
     href: "/blog/data-structures-and-algorithms/drop-non-dominants",
   },
+  {
+    id: "23",
+    date: "DEC 08, 2026",
+    isoDate: "2026-12-08",
+    tag: "DSA",
+    topicGroup: "Data Structures & Algorithms",
+    title: "Big O: O(1) Constant Time Explained Simply",
+    excerpt:
+      "Discover O(1)—the fastest Big O complexity. See how addItems(n) stays constant from 10 to 1 billion, why O(2) simplifies to O(1), and how O(1) looks on a graph.",
+    read: "04 MIN",
+    href: "/blog/data-structures-and-algorithms/o-1",
+  },
 ];
 
 const TOPICS = [
-  { name: "All", count: 22 },
+  { name: "All", count: 23 },
   { name: "Creational Patterns", count: 2 },
   { name: "Structural Patterns", count: 1 },
   { name: "System Design", count: 2 },
@@ -294,7 +306,7 @@ const TOPICS = [
   { name: "React", count: 1 },
   { name: "Spring Boot", count: 2 },
   { name: "Java", count: 8 },
-  { name: "Data Structures & Algorithms", count: 5 },
+  { name: "Data Structures & Algorithms", count: 6 },
 ];
 
 const SINGLETON_HERO_CODE = `public class DatabaseConnectionPool {
