@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#f5f5f5"/>
+  <rect x="24" y="24" width="1232" height="672" rx="16" fill="#fafafa" stroke="#e2e2e2" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="640" y="138" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="60" font-weight="700" fill="#111111" letter-spacing="-1.5">Big O Notation</text>
+  <line x1="360" y1="176" x2="920" y2="176" stroke="#dddddd" stroke-width="1.5"/>
+  <text x="640" y="222" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="25" font-weight="400" fill="#333333">Comparing algorithms mathematically—not by seconds on a stopwatch.</text>
+
+  <!-- Left Card: Time Complexity -->
+  <rect x="96" y="284" width="520" height="332" rx="12" fill="#ffffff" stroke="#dcdcdc" stroke-width="1.5"/>
+  <text x="140" y="346" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="600" fill="#777777" letter-spacing="1.5">01 / EXECUTION EFFICIENCY</text>
+  <text x="140" y="396" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="34" font-weight="600" fill="#111111">Time Complexity</text>
+  <text x="140" y="454" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="23" fill="#444444">Counts how many operations code</text>
+  <text x="140" y="488" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="23" fill="#444444">executes as input size grows—even</text>
+  <text x="140" y="522" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="23" fill="#444444">if your CPU becomes twice as fast.</text>
+  <rect x="140" y="552" width="236" height="36" rx="6" fill="#f3f3f3" stroke="#d4d4d4" stroke-width="1"/>
+  <text x="258" y="576" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600" fill="#222222">Measured in Operations</text>
+
+  <!-- Right Card: Space Complexity -->
+  <rect x="664" y="284" width="520" height="332" rx="12" fill="#ffffff" stroke="#dcdcdc" stroke-width="1.5"/>
+  <text x="708" y="346" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="600" fill="#777777" letter-spacing="1.5">02 / MEMORY FOOTPRINT</text>
+  <text x="708" y="396" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="34" font-weight="600" fill="#111111">Space Complexity</text>
+  <text x="708" y="454" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="23" fill="#444444">Counts how much extra memory an</text>
+  <text x="708" y="488" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="23" fill="#444444">algorithm allocates while running.</text>
+  <text x="708" y="522" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="23" fill="#444444">Often traded off against speed.</text>
+  <rect x="708" y="552" width="210" height="36" rx="6" fill="#f3f3f3" stroke="#d4d4d4" stroke-width="1"/>
+  <text x="813" y="576" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600" fill="#222222">Measured in Memory</text>
+</svg>

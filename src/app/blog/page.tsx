@@ -223,10 +223,22 @@ const POSTS: Post[] = [
     read: "07 MIN",
     href: "/blog/system-design/structural-patterns/adapter",
   },
+  {
+    id: "18",
+    date: "DEC 08, 2026",
+    isoDate: "2026-12-08",
+    tag: "DSA",
+    topicGroup: "Data Structures & Algorithms",
+    title: "Big O Notation in Java: Time, Space & Bounds",
+    excerpt:
+      "Learn how to compare algorithms mathematically in Java using Time and Space Complexity—plus visual breakdowns of Omega (Ω), Theta (Θ), and why Big O always means worst case.",
+    read: "08 MIN",
+    href: "/blog/data-structures-and-algorithms/big-o",
+  },
 ];
 
 const TOPICS = [
-  { name: "All", count: 17 },
+  { name: "All", count: 18 },
   { name: "Creational Patterns", count: 2 },
   { name: "Structural Patterns", count: 1 },
   { name: "System Design", count: 2 },
@@ -234,6 +246,7 @@ const TOPICS = [
   { name: "React", count: 1 },
   { name: "Spring Boot", count: 2 },
   { name: "Java", count: 8 },
+  { name: "Data Structures & Algorithms", count: 1 },
 ];
 
 const SINGLETON_HERO_CODE = `public class DatabaseConnectionPool {
