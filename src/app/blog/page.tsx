@@ -259,10 +259,22 @@ const POSTS: Post[] = [
     read: "04 MIN",
     href: "/blog/data-structures-and-algorithms/drop-constants",
   },
+  {
+    id: "21",
+    date: "DEC 08, 2026",
+    isoDate: "2026-12-08",
+    tag: "DSA",
+    topicGroup: "Data Structures & Algorithms",
+    title: "Big O: O(n²) Quadratic Time Explained Simply",
+    excerpt:
+      "See how nested Java loops multiply to O(n²), printing 100 lines for n = 10, and why flattening O(n²) down to O(n) is a huge speedup.",
+    read: "04 MIN",
+    href: "/blog/data-structures-and-algorithms/o-n-squared",
+  },
 ];
 
 const TOPICS = [
-  { name: "All", count: 20 },
+  { name: "All", count: 21 },
   { name: "Creational Patterns", count: 2 },
   { name: "Structural Patterns", count: 1 },
   { name: "System Design", count: 2 },
@@ -270,7 +282,7 @@ const TOPICS = [
   { name: "React", count: 1 },
   { name: "Spring Boot", count: 2 },
   { name: "Java", count: 8 },
-  { name: "Data Structures & Algorithms", count: 3 },
+  { name: "Data Structures & Algorithms", count: 4 },
 ];
 
 const SINGLETON_HERO_CODE = `public class DatabaseConnectionPool {
