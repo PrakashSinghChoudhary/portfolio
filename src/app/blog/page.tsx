@@ -235,10 +235,22 @@ const POSTS: Post[] = [
     read: "08 MIN",
     href: "/blog/data-structures-and-algorithms/big-o",
   },
+  {
+    id: "19",
+    date: "DEC 08, 2026",
+    isoDate: "2026-12-08",
+    tag: "DSA",
+    topicGroup: "Data Structures & Algorithms",
+    title: "Big O: O(n) Linear Time Explained Simply",
+    excerpt:
+      "Your first Big O notation made easy: trace a simple printItems(10) Java loop and see why O(n) always forms a straight proportional line on a graph.",
+    read: "04 MIN",
+    href: "/blog/data-structures-and-algorithms/o-n",
+  },
 ];
 
 const TOPICS = [
-  { name: "All", count: 18 },
+  { name: "All", count: 19 },
   { name: "Creational Patterns", count: 2 },
   { name: "Structural Patterns", count: 1 },
   { name: "System Design", count: 2 },
@@ -246,7 +258,7 @@ const TOPICS = [
   { name: "React", count: 1 },
   { name: "Spring Boot", count: 2 },
   { name: "Java", count: 8 },
-  { name: "Data Structures & Algorithms", count: 1 },
+  { name: "Data Structures & Algorithms", count: 2 },
 ];
 
 const SINGLETON_HERO_CODE = `public class DatabaseConnectionPool {
