@@ -15,7 +15,7 @@ import {
   configManagerCode,
   date,
   diContainerCode,
-  esModuleCode,
+  enumSingletonCode,
   loggerCode,
   tableOfContent,
 } from "./data";
@@ -62,18 +62,18 @@ export default function SingletonPatternPage() {
           <div className="col-span-12 lg:col-span-8">
             <ArticleMeta
               date={date}
-              text="Creational Patterns"
+              text="Creational Patterns • Java"
               timeToRead="10 MINS"
             />
-            <ArticleTitle title="Singleton Pattern" />
+            <ArticleTitle title="Singleton Pattern in Java" />
             <ArticleDescription
-              content="There can only be one. Learn why the Singleton is the most loved and hated creational design pattern in software engineering, how to implement it cleanly in TypeScript, and how to avoid turning it into a global-state nightmare."
+              content="There can only be one. Learn why the Singleton is the most loved and hated creational design pattern in software engineering, how to implement it safely across threads in Java, and how to avoid turning it into a global-state nightmare."
             />
             <Author date={date} />
           </div>
           <ArticleAside
             tableOfContent={tableOfContent}
-            tags={["Creational Patterns", "TypeScript", "OOP", "Architecture"]}
+            tags={["Creational Patterns", "Java", "OOP", "Concurrency", "Architecture"]}
           />
         </div>
       </section>
@@ -101,11 +101,11 @@ export default function SingletonPatternPage() {
               provide a single, controlled global point of access to it.
             </p>
             <p className="main-content">
-              While deceptively simple to write in modern TypeScript, the
-              Singleton is also one of the most frequently abused patterns in
-              software engineering. Implemented without discipline, it creates
-              hidden dependencies, ruins unit test isolation, and transforms your
-              architecture into a tangled web of global mutable state.
+              While deceptively simple to write in Java, the Singleton is also
+              one of the most frequently abused patterns in software engineering.
+              Implemented without discipline, it introduces race conditions in
+              multi-threaded environments, hides dependencies, ruins JUnit
+              isolation, and turns your codebase into tangled global mutable state.
             </p>
 
             {/* Visual Blueprint Diagram */}
@@ -117,13 +117,13 @@ export default function SingletonPatternPage() {
                 {/* Consumers */}
                 <div className="flex flex-col gap-2 w-full md:w-44">
                   <div className="rounded-md border bg-(--bg) px-3 py-1.5 text-center font-mono text-[11px] text-(--text) border-(--border)">
-                    AuthService.ts
+                    AuthService.java
                   </div>
                   <div className="rounded-md border bg-(--bg) px-3 py-1.5 text-center font-mono text-[11px] text-(--text) border-(--border)">
-                    PaymentService.ts
+                    PaymentService.java
                   </div>
                   <div className="rounded-md border bg-(--bg) px-3 py-1.5 text-center font-mono text-[11px] text-(--text) border-(--border)">
-                    OrderService.ts
+                    OrderService.java
                   </div>
                 </div>
 
@@ -143,7 +143,7 @@ export default function SingletonPatternPage() {
                   </div>
                   <div className="mt-2 inline-flex items-center gap-1.5 rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-mono text-emerald-600 dark:text-emerald-400">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                    Exact Same Memory Ref (0x7ffe)
+                    Exact Same JVM Ref (0x7ffe)
                   </div>
                 </div>
               </div>
@@ -189,14 +189,14 @@ export default function SingletonPatternPage() {
           </div>
 
           <p className="content">
-            To make a class a Singleton in an object-oriented language like
-            TypeScript, you must implement three mechanical rules:
+            To make a class a Singleton in Java, you must implement three
+            mechanical rules:
           </p>
           <Checklist
             list={[
               "Make the default constructor private so external callers cannot invoke new.",
-              "Store the solitary instance in a private static variable inside the class.",
-              "Provide a public static accessor method (getInstance()) that instantiates the class on first call and caches the reference.",
+              "Store the solitary instance in a private static field inside the class.",
+              "Provide a public static accessor method (getInstance()) that instantiates the class safely on first call and caches the reference.",
             ]}
           />
 
@@ -208,11 +208,11 @@ export default function SingletonPatternPage() {
             virtue of the real world or hardware boundaries.
           </p>
           <p className="content">
-            Imagine an application with 50 microservice route handlers. If each
+            Imagine a Java backend with 50 REST controller handlers. If each
             handler instantiated its own database pool of 20 connections, your
             application would suddenly request 1,000 simultaneous connections to
-            your database server. PostgreSQL would instantly run out of
-            file descriptors, crash with connection limits exceeded, and bring down
+            your database server. PostgreSQL would instantly run out of file
+            descriptors, crash with connection limits exceeded, and bring down
             the entire platform.
           </p>
 
@@ -221,14 +221,13 @@ export default function SingletonPatternPage() {
             list={[
               <>
                 <strong className="text-(--text)">Database Connection Pools:</strong>{" "}
-                Managing a centralized pool of connections, distributing sockets
-                to incoming queries, and recycling them efficiently.
+                Managing a centralized pool of connections (like HikariCP),
+                distributing sockets to incoming queries, and recycling them efficiently.
               </>,
               <>
                 <strong className="text-(--text)">Application Configuration:</strong>{" "}
-                Reading environment variables and YAML/JSON configurations once
-                at startup, validating them, and providing read-only settings
-                across all application modules.
+                Reading environment variables and properties once at startup,
+                validating them, and providing read-only settings across all modules.
               </>,
               <>
                 <strong className="text-(--text)">Logging and Telemetry:</strong>{" "}
@@ -237,110 +236,102 @@ export default function SingletonPatternPage() {
               </>,
               <>
                 <strong className="text-(--text)">In-Memory Caches:</strong> A
-                shared cache layer (such as an LRU cache or Redis client handle)
-                where separate instances would defeat the entire purpose of
-                caching.
+                shared cache layer where separate instances would defeat the
+                entire purpose of caching.
               </>,
             ]}
           />
 
-          {/* Section 03: Idiomatic TypeScript Implementation */}
+          {/* Section 03: Idiomatic Java Implementation */}
           <Pointer {...tableOfContent[2]} />
           <p className="content mt-12!">
-            TypeScript provides first-class support for access modifiers like{" "}
-            <Code code="private" />, <Code code="static" />, and{" "}
-            <Code code="readonly" />. This allows us to enforce the Singleton
-            pattern at compile time with 100% type safety.
-          </p>
-
-          <p className="content">
-            Here is the classic, production-grade implementation of a
-            thread-safe, lazily initialized database connection pool:
+            Because Java applications are multi-threaded by default, a naive{" "}
+            <Code code="if (instance == null)" /> check can allow two threads to
+            enter at the same instant and create two separate objects. We fix
+            that using <strong>Double-Checked Locking</strong> paired with{" "}
+            <Code code="volatile" />:
           </p>
 
           <CodeBlock
-            filename="database-pool.singleton.ts"
+            filename="DatabaseConnectionPool.java"
             code={classicSingletonCode}
-            langLabel="TypeScript"
+            langLabel="Java"
           />
 
           <p className="content">
             Trying to call <Code code="new DatabaseConnectionPool()" /> directly
-            triggers a TypeScript compiler error:{" "}
-            <em>Constructor of class is private and only accessible within the class declaration.</em>{" "}
+            from outside triggers a Java compiler error:{" "}
+            <em>DatabaseConnectionPool() has private access in DatabaseConnectionPool.</em>{" "}
             The compiler itself defends your architectural boundary.
           </p>
 
-          <Note note="Lazy vs Eager Initialization: In the code above, the instance is created only when getInstance() is called for the first time (Lazy). If initialization takes heavy CPU time or memory, you avoid spending those resources until they are genuinely needed." />
+          <Note note="Lazy vs Eager Initialization: In Double-Checked Locking, the instance is created only when getInstance() is called for the first time (Lazy). If initialization takes heavy CPU time or memory, you avoid spending those resources until genuinely needed." />
 
           {/* Section 04: Real-World Examples in Production */}
           <Pointer {...tableOfContent[3]} />
           <p className="content mt-12!">
-            Let{"'"}s examine two concrete, production-grade examples you will
-            encounter in real enterprise backends.
+            Let{"'"}s examine two concrete, production-grade Java examples you
+            will encounter in real backend systems.
           </p>
 
-          <p className="small-title">Real-World Example 1: Type-Safe Configuration Manager</p>
+          <p className="small-title">Real-World Example 1: Immutable Configuration Manager</p>
           <p className="content">
-            In Node.js backends, repeatedly parsing <Code code="process.env" /> in
-            every file is slow, error-prone, and lacks type safety. A Singleton
-            parses, validates, and freezes the configuration once at boot:
+            Repeatedly parsing <Code code="System.getenv()" /> across every
+            service is noisy and error-prone. A Singleton parses, defaults, and
+            freezes configuration with <Code code="Map.of()" /> once at startup:
           </p>
 
           <CodeBlock
-            filename="config.manager.ts"
+            filename="ConfigurationManager.java"
             code={configManagerCode}
-            langLabel="TypeScript"
+            langLabel="Java"
           />
 
-          <p className="small-title">Real-World Example 2: Batched Telemetry Logger</p>
+          <p className="small-title">Real-World Example 2: Batched Telemetry Logger (Bill Pugh Holder)</p>
           <p className="content">
-            If every service created its own logger instance, you would spawn
-            dozens of competing <Code code="setInterval" /> timers flushing
-            individual logs over the network. A Singleton logger aggregates all
-            incoming log entries into a single shared queue and flushes them in
-            efficient batches:
+            Using a static inner <Code code="Holder" /> class gives you lazy,
+            thread-safe initialization guaranteed by the JVM classloader—without
+            needing <Code code="synchronized" /> on every call:
           </p>
 
           <CodeBlock
-            filename="telemetry.logger.ts"
+            filename="TelemetryLogger.java"
             code={loggerCode}
-            langLabel="TypeScript"
+            langLabel="Java"
           />
 
-          {/* Section 05: The JavaScript Twist: ES Modules */}
+          {/* Section 05: The Java Twist: Enum Singletons */}
           <Pointer {...tableOfContent[4]} />
           <p className="content mt-12!">
-            Here is a nuance unique to JavaScript and TypeScript: in modern
-            environments (Node.js and modern browsers),{" "}
-            <strong>ES Modules are evaluated once and cached</strong>.
+            Even a <Code code="private" /> constructor in Java can still be
+            broken by Java Reflection (<Code code="setAccessible(true)" />) or
+            Java object deserialization creating a duplicate copy.
           </p>
           <p className="content">
-            When file A imports an exported object from <Code code="./config" />{" "}
-            and file B imports from the same path, the module runtime executes
-            the file once and returns the exact same cached reference to both.
+            That is why Joshua Bloch&apos;s <em>Effective Java</em> recommends
+            using a single-element <Code code="enum" />. The JVM guarantees every{" "}
+            <Code code="enum" /> value is instantiated strictly once, making it
+            completely immune to reflection and serialization attacks:
           </p>
 
           <CodeBlock
-            filename="settings.module.ts"
-            code={esModuleCode}
-            langLabel="TypeScript"
+            filename="AppSettings.java"
+            code={enumSingletonCode}
+            langLabel="Java"
           />
 
           <BulletList
-            title="Module Singleton vs Class Singleton: Which should you use?"
+            title="Enum Singleton vs Class Singleton: Which should you use?"
             list={[
               <>
-                <strong className="text-(--text)">ES Module Export:</strong> Much
-                simpler and more idiomatic in pure TypeScript / Node.js projects.
-                Less boilerplate.
+                <strong className="text-(--text)">Enum Singleton:</strong>{" "}
+                Shortest, safest, and 100% reflection/serialization-proof. The
+                best choice whenever you do not need to extend a base class.
               </>,
               <>
-                <strong className="text-(--text)">Class Singleton:</strong>{" "}
-                Mandatory if you need lazy evaluation, initialization
-                parameters, or when writing libraries consumed in mixed
-                environments where bundlers or duplicate <Code code="node_modules" />{" "}
-                versions might evaluate the module more than once.
+                <strong className="text-(--text)">Bill Pugh / DCL Class Singleton:</strong>{" "}
+                Useful when the singleton must extend another class or support
+                complex lazy lifecycle hooks.
               </>,
             ]}
           />
@@ -348,9 +339,9 @@ export default function SingletonPatternPage() {
           {/* Section 06: The Dark Side: Why Developers Hate It */}
           <Pointer {...tableOfContent[5]} />
           <p className="content mt-12!">
-            Despite its utility, many senior software engineers and architects
-            consider the traditional Singleton an <strong>anti-pattern</strong>.
-            Why does it receive such strong pushback?
+            Despite its utility, many senior Java engineers and architects
+            consider the manual Singleton an <strong>anti-pattern</strong>. Why
+            does it receive such strong pushback?
           </p>
 
           <div className="mt-8">
@@ -361,25 +352,23 @@ export default function SingletonPatternPage() {
             title="The Three Major Architectural Flaws of Singletons:"
             list={[
               <>
-                <strong className="text-(--text)">1. Tight Coupling & Hidden Dependencies:</strong>{" "}
-                When a function reaches directly into{" "}
+                <strong className="text-(--text)">1. Tight Coupling &amp; Hidden Dependencies:</strong>{" "}
+                When a method reaches directly into{" "}
                 <Code code="ConfigurationManager.getInstance()" />, its signature
-                lies about its dependencies. You can no longer look at the
-                constructor parameters to know what the class needs to run.
+                lies about its dependencies. You can no longer look at constructor
+                parameters to know what the class needs to run.
               </>,
               <>
                 <strong className="text-(--text)">2. Unit Testing Nightmare (State Pollution):</strong>{" "}
-                Because singletons live across the entire test runner process,
-                test #1 might mutate state inside the singleton. When test #47
-                runs, it randomly fails because of leftover state from test #1.
-                Mocking static methods like <Code code="getInstance()" /> is
-                notoriously awkward in Jest and Vitest.
+                Because static singletons live across the entire JVM test process,
+                test #1 might mutate state inside the singleton and break test #47.
+                Mocking static <Code code="getInstance()" /> calls is notoriously
+                awkward in JUnit and Mockito.
               </>,
               <>
                 <strong className="text-(--text)">3. Violation of Single Responsibility Principle:</strong>{" "}
                 A class should focus on its business logic (querying data,
-                formatting logs), not on managing its own lifecycle and counting
-                how many times it has been instantiated.
+                formatting logs), not on managing its own lifecycle and thread locks.
               </>,
             ]}
           />
@@ -387,27 +376,28 @@ export default function SingletonPatternPage() {
           {/* Section 07: Refactoring: Singleton via DI */}
           <Pointer {...tableOfContent[6]} />
           <p className="content mt-12!">
-            How do modern production systems resolve this tension? They decouple
-            the <strong>lifetime</strong> of the instance from the{" "}
+            How do modern Java production systems resolve this tension? They
+            decouple the <strong>lifetime</strong> of the instance from the{" "}
             <strong>class definition</strong> by using{" "}
             <strong>Dependency Injection (DI)</strong>.
           </p>
           <p className="content">
-            Frameworks like NestJS, TSyringe, InversifyJS, and Angular manage
-            singletons at the container level. The class itself is written as a
-            standard class with a public constructor, while the DI container
-            guarantees that only one instance is created in production.
+            Frameworks like <strong>Spring Boot</strong>, <strong>Guice</strong>,
+            and <strong>Jakarta CDI</strong> manage singletons at the container
+            level. Every Spring <Code code="@Service" /> or <Code code="@Component" />{" "}
+            bean is a singleton by default—while still keeping a clean, testable
+            public constructor!
           </p>
 
           <CodeBlock
-            filename="cache.di.ts"
+            filename="RedisCacheManager.java"
             code={diContainerCode}
-            langLabel="TypeScript"
+            langLabel="Java"
           />
 
           <Blockquote
             name="— Modern Architectural Consensus"
-            content="Use the Singleton lifecycle, not the Singleton pattern. Let your Dependency Injection container manage the single-instance guarantee so your code remains decoupled, mockable, and testable."
+            content="Use the Singleton scope, not the Singleton pattern. Let your Spring Dependency Injection container manage the single-instance guarantee so your classes remain decoupled, mockable, and clean."
           />
 
           {/* Section 08: Advantages and Disadvantages */}
@@ -416,9 +406,9 @@ export default function SingletonPatternPage() {
           <Checklist
             list={[
               "Guaranteed single instance avoids resource starvation (database connection exhaustion).",
-              "Controlled global access without declaring dangerous global variables on globalThis or window.",
+              "Controlled global access without exposing raw public static mutable fields.",
               "Lazy initialization defers expensive memory allocation until the resource is first requested.",
-              "Strict compile-time protection in TypeScript prevents illegal instantiation.",
+              "Enum and Bill Pugh Holder implementations make thread-safety effortless in Java.",
             ]}
           />
 
@@ -426,9 +416,9 @@ export default function SingletonPatternPage() {
           <Checklist
             list={[
               "Violates the Single Responsibility Principle by managing both business logic and lifecycle.",
-              "Causes test pollution in automated test suites due to persistent mutable state.",
-              "Hides dependencies inside method bodies rather than exposing them through constructor injection.",
-              "Requires deliberate refactoring to adapt if business requirements ever demand multiple instances.",
+              "Causes test pollution in JUnit suites due to persistent static state.",
+              "Hides dependencies inside method bodies rather than exposing them through constructors.",
+              "Requires refactoring if requirements ever demand multiple instances (e.g., multi-tenant DB pools).",
             ]}
           />
         </main>

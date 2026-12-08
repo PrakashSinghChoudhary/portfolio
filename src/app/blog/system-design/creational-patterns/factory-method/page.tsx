@@ -60,18 +60,18 @@ export default function FactoryMethodPage() {
           <div className="col-span-12 lg:col-span-8">
             <ArticleMeta
               date={date}
-              text="Creational Patterns"
+              text="Creational Patterns • Java"
               timeToRead="12 MINS"
             />
-            <ArticleTitle title="Factory Method Pattern" />
+            <ArticleTitle title="Factory Method Pattern in Java" />
             <ArticleDescription
-              content="Stop hardcoding 'new' across your codebase. Learn how the Factory Method pattern decouples object creation from business logic in TypeScript, letting your architecture embrace change without breaking."
+              content="Stop hardcoding 'new' across your codebase. Learn how the Factory Method pattern decouples object creation from business logic in Java, letting your architecture embrace change without breaking."
             />
             <Author date={date} />
           </div>
           <ArticleAside
             tableOfContent={tableOfContent}
-            tags={["Creational Patterns", "TypeScript", "OOP", "Architecture"]}
+            tags={["Creational Patterns", "Java", "OOP", "Architecture"]}
           />
         </div>
       </section>
@@ -86,8 +86,8 @@ export default function FactoryMethodPage() {
             <p className="main-content">
               Object creation looks harmless in tutorial projects. Whenever you
               need an instance of a service, you type{" "}
-              <Code code="const gateway = new StripeGateway()" /> and move on.
-              In production architectures, however, scattered direct
+              <Code code="PaymentGateway gateway = new StripeGateway();" /> and
+              move on. In production architectures, however, scattered direct
               instantiation is a silent killer of maintainability.
             </p>
             <p className="main-content">
@@ -102,14 +102,14 @@ export default function FactoryMethodPage() {
               The <strong>Factory Method Pattern</strong> addresses this
               coupling at its root. By delegating the creation of objects to
               specialized methods and subclasses, your core business logic
-              operates purely against clean interfaces, completely oblivious to
-              the concrete classes running underneath.
+              operates purely against clean Java interfaces, completely
+              oblivious to the concrete classes running underneath.
             </p>
 
             {/* Visual Blueprint Diagram */}
             <div className="mt-12 rounded-xl border bg-(--bg-2) p-6 border-(--border)">
               <div className="text-[11px] font-mono tracking-[0.1em] text-(--text-3) uppercase">
-                Architecture Blueprint • Creator & Product Hierarchy
+                Architecture Blueprint • Creator &amp; Product Hierarchy
               </div>
               <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Creator Side */}
@@ -184,9 +184,9 @@ export default function FactoryMethodPage() {
           </p>
 
           <div className="my-4 rounded-lg border bg-(--bg-2) p-4 font-mono text-[12px] text-(--text-2) border-(--border)">
-            const gateway = new StripeGateway(process.env.STRIPE_SECRET_KEY);
+            PaymentGateway gateway = new StripeGateway(System.getenv(&quot;STRIPE_SECRET_KEY&quot;));
             <br />
-            await gateway.charge(order.total, &quot;USD&quot;);
+            gateway.charge(order.total(), &quot;USD&quot;);
           </div>
 
           <p className="content">
@@ -216,8 +216,8 @@ export default function FactoryMethodPage() {
               </>,
               <>
                 <strong className="text-(--text)">Rigid Testing:</strong> In
-                automated unit tests, you cannot easily substitute a lightweight
-                in-memory mock gateway because the service invokes{" "}
+                automated JUnit tests, you cannot easily substitute a
+                lightweight in-memory mock gateway because the service invokes{" "}
                 <Code code="new StripeGateway()" /> internally.
               </>,
             ]}
@@ -269,9 +269,9 @@ export default function FactoryMethodPage() {
             list={[
               <>
                 <strong className="text-(--text)">Simple Factory:</strong> A
-                standalone helper function with a <Code code="switch" />{" "}
-                statement. Useful for small utility scripts, but requires
-                modifying the function every time a new subclass is introduced.
+                standalone static helper method with a <Code code="switch" />{" "}
+                statement. Useful for small utility classes, but requires
+                modifying the method every time a new subclass is introduced.
               </>,
               <>
                 <strong className="text-(--text)">Factory Method:</strong> Built
@@ -291,26 +291,26 @@ export default function FactoryMethodPage() {
           {/* Section 04: Real-World Example 1: Multi-Provider Payment Gateway */}
           <Pointer {...tableOfContent[3]} />
           <p className="content mt-12!">
-            Let{"'"}s see the Factory Method in action using real-world,
-            production-grade TypeScript. We will construct a complete payment
-            processing engine that processes orders identically regardless of
-            whether the underlying provider is Stripe or PayPal.
+            Let{"'"}s see the Factory Method in action using clean, idiomatic
+            Java. We will construct a complete payment processing engine that
+            processes orders identically regardless of whether the underlying
+            provider is Stripe or PayPal.
           </p>
 
           <CodeBlock
-            filename="payment.factory.ts"
+            filename="PaymentProcessorDemo.java"
             code={paymentGatewayCode}
-            langLabel="TypeScript"
+            langLabel="Java"
           />
 
           <p className="content">
             Notice the architectural elegance: the method{" "}
             <Code code="processOrder()" /> in <Code code="PaymentProcessor" />{" "}
-            contains 100% of the domain logic (logging order IDs, handling
-            success outcomes, checking flags). It never mentions{" "}
+            contains 100% of the domain logic (logging order IDs, running the
+            charge, checking outcomes). It never mentions{" "}
             <Code code="StripeGateway" /> or <Code code="PayPalGateway" />. It
             interacts strictly with the <Code code="PaymentGateway" /> interface
-            returned by its own internal factory method.
+            returned by <Code code="createGateway()" />.
           </p>
 
           {/* Section 05: Real-World Example 2: Multi-Channel Notification Engine */}
@@ -336,50 +336,50 @@ export default function FactoryMethodPage() {
           </p>
 
           <CodeBlock
-            filename="notification.factory.ts"
+            filename="NotificationFactoryDemo.java"
             code={notificationFactoryCode}
-            langLabel="TypeScript"
+            langLabel="Java"
           />
 
-          <Note note="Notice how adding a Slack or WhatsApp notification channel tomorrow requires zero edits to NotificationDispatcher. You simply create a new SlackChannel product and a SlackDispatcher creator. The Open/Closed Principle in its purest form." />
+          <Note note="Notice how adding a Slack or WhatsApp notification channel tomorrow requires zero edits to NotificationDispatcher. You simply create a new SlackChannel product and a SlackDispatcher creator—the Open/Closed Principle in practice." />
 
-          {/* Section 06: Modern TypeScript Variant: The Registry Factory */}
+          {/* Section 06: Modern Java Variant: The Registry Factory */}
           <Pointer {...tableOfContent[5]} />
           <p className="content mt-12!">
-            In traditional Java or C++, subclassing is the default idiom. In
-            modern TypeScript, however, creating a new subclass for every single
-            product can occasionally feel heavy and verbose.
+            Classic Gang of Four examples use subclassing for every product. In
+            modern Java (Java 8+), creating a separate creator subclass for
+            every minor product can occasionally feel heavy and verbose.
           </p>
           <p className="content">
-            Modern TypeScript architectures frequently leverage the{" "}
-            <strong>Registry Factory</strong> (also known as a Parameterized
-            Type-Safe Factory). Instead of subclassing, concrete constructors
-            are registered in a type-safe registry map at application boot:
+            Modern Java applications frequently leverage a{" "}
+            <strong>Registry Factory</strong> using <Code code="EnumMap" />{" "}
+            and <Code code="Supplier<T>" /> lambdas or constructor references
+            (<Code code="StripeGateway::new" />):
           </p>
 
           <CodeBlock
-            filename="registry.factory.ts"
+            filename="PaymentGatewayRegistry.java"
             code={registryFactoryCode}
-            langLabel="TypeScript"
+            langLabel="Java"
           />
 
           <BulletList
-            title="Benefits of the TypeScript Registry Pattern:"
+            title="Benefits of the Modern Java Registry Pattern:"
             list={[
               <>
                 <strong className="text-(--text)">Dynamic Extensibility:</strong>{" "}
-                Plugins or secondary packages can register their own providers
-                at runtime without touching core files.
+                Modules or Spring configurations can register their own{" "}
+                <Code code="Supplier" /> factories without modifying core code.
               </>,
               <>
-                <strong className="text-(--text)">Compile-Time Type Safety:</strong>{" "}
-                TypeScript union types guarantee that typos like{" "}
-                <Code code="create('strip')" /> fail at compile time.
+                <strong className="text-(--text)">Compile-Time Safety with Enums:</strong>{" "}
+                Using a <Code code="ProviderType" /> enum guarantees callers
+                cannot pass arbitrary misspelled strings.
               </>,
               <>
                 <strong className="text-(--text)">No Class Explosion:</strong>{" "}
-                Avoids having to maintain dozens of boilerplate subclasses when
-                only the product instantiation differs.
+                Avoids having to maintain dozens of boilerplate creator subclasses
+                when only product instantiation differs.
               </>,
             ]}
           />
@@ -440,7 +440,7 @@ export default function FactoryMethodPage() {
               "Decouples creator classes from concrete product implementations.",
               "Upholds the Open/Closed Principle: you can introduce new products without breaking existing code.",
               "Enforces the Single Responsibility Principle: moves object creation to a dedicated location.",
-              "Drastically simplifies automated unit testing by allowing easy injection of mock products.",
+              "Drastically simplifies JUnit testing by allowing easy injection of mock products.",
             ]}
           />
 

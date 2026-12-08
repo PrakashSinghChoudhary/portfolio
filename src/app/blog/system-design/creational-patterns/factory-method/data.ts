@@ -28,8 +28,8 @@ export const tableOfContent = [
   },
   {
     num: "06",
-    id: "modern-typescript-pattern-registry-factory",
-    label: "Modern TypeScript Variant: The Registry Factory",
+    id: "modern-java-pattern-registry-factory",
+    label: "Modern Java Variant: The Registry Factory",
   },
   {
     num: "07",
@@ -55,176 +55,186 @@ export const calloutFactoryMethod = [
 export const calloutComparison = [
   {
     k: "SIMPLE FACTORY (NOT A GOF PATTERN)",
-    d: "A standalone function or class containing a conditional switch/case that returns different objects. Straightforward, but violates Open/Closed Principle when adding new types.",
+    d: "A standalone helper method containing a switch/case that returns different objects. Straightforward, but violates the Open/Closed Principle when adding new types.",
     bad: false,
     title: "SIMPLE",
   },
   {
     k: "FACTORY METHOD (INHERITANCE-BASED)",
-    d: "Relies on inheritance. A base creator class defines an abstract factory method, allowing subclasses to override the method and return specific product instances.",
+    d: "Relies on inheritance. A base creator class defines an abstract factory method, allowing subclasses to override it and return specific product instances.",
     bad: false,
     title: "METHOD",
   },
   {
     k: "ABSTRACT FACTORY (OBJECT FAMILIES)",
-    d: "Defines an interface for creating entire families of related or dependent objects (e.g., Windows UI vs MacOS UI) without specifying their concrete classes.",
+    d: "Defines an interface for creating entire families of related or dependent objects (e.g., Windows UI vs macOS UI) without specifying their concrete classes.",
     bad: false,
     title: "FAMILY",
   },
 ];
 
 export const breadcrumbs = [
-  { link: "/blog/system-design", text: "System Design" },
-  { link: "/blog/system-design/creational-patterns", text: "Creational Patterns" },
+  { link: "/blog", text: "Blog" },
+  { link: "/blog/system-design/creational-patterns/factory-method", text: "Creational Patterns" },
   { link: "", text: "Factory Method" },
 ];
 
-export const paymentGatewayCode = `export interface PaymentGateway {
-  charge(amount: number, currency: string): Promise<{ success: boolean; transactionId: string }>;
-  refund(transactionId: string): Promise<boolean>;
+export const paymentGatewayCode = `record PaymentResult(boolean success, String transactionId) {}
+
+public interface PaymentGateway {
+    PaymentResult charge(double amount, String currency);
+    boolean refund(String transactionId);
 }
 
-export class StripeGateway implements PaymentGateway {
-  public async charge(amount: number, currency: string) {
-    console.log(\`[Stripe] Processing \${currency} \${amount} with PaymentIntents API\`);
-    return { success: true, transactionId: \`ch_stripe_\${Date.now()}\` };
-  }
-
-  public async refund(transactionId: string) {
-    console.log(\`[Stripe] Refunding transaction \${transactionId}\`);
-    return true;
-  }
-}
-
-export class PayPalGateway implements PaymentGateway {
-  public async charge(amount: number, currency: string) {
-    console.log(\`[PayPal] Processing \${currency} \${amount} with Orders API v2\`);
-    return { success: true, transactionId: \`pay_paypal_\${Date.now()}\` };
-  }
-
-  public async refund(transactionId: string) {
-    console.log(\`[PayPal] Refunding transaction \${transactionId}\`);
-    return true;
-  }
-}
-
-export abstract class PaymentProcessor {
-  protected abstract createGateway(): PaymentGateway;
-
-  public async processOrder(orderId: string, amount: number, currency: string) {
-    const gateway = this.createGateway();
-
-    console.log(\`[Order #\${orderId}] Starting payment checkout pipeline...\`);
-    const result = await gateway.charge(amount, currency);
-
-    if (result.success) {
-      console.log(\`[Order #\${orderId}] Payment verified. TX: \${result.transactionId}\`);
+class StripeGateway implements PaymentGateway {
+    @Override
+    public PaymentResult charge(double amount, String currency) {
+        System.out.println("[Stripe] Processing " + currency + " " + amount);
+        return new PaymentResult(true, "ch_stripe_101");
     }
-    return result;
-  }
+
+    @Override
+    public boolean refund(String transactionId) {
+        System.out.println("[Stripe] Refunding " + transactionId);
+        return true;
+    }
 }
 
-export class StripePaymentProcessor extends PaymentProcessor {
-  protected createGateway(): PaymentGateway {
-    return new StripeGateway();
-  }
+class PayPalGateway implements PaymentGateway {
+    @Override
+    public PaymentResult charge(double amount, String currency) {
+        System.out.println("[PayPal] Processing " + currency + " " + amount);
+        return new PaymentResult(true, "pay_paypal_202");
+    }
+
+    @Override
+    public boolean refund(String transactionId) {
+        System.out.println("[PayPal] Refunding " + transactionId);
+        return true;
+    }
 }
 
-export class PayPalPaymentProcessor extends PaymentProcessor {
-  protected createGateway(): PaymentGateway {
-    return new PayPalGateway();
-  }
+// Abstract Creator defines the workflow and defers creation to subclasses
+abstract class PaymentProcessor {
+    protected abstract PaymentGateway createGateway();
+
+    public PaymentResult processOrder(String orderId, double amount, String currency) {
+        PaymentGateway gateway = createGateway();
+        System.out.println("[Order #" + orderId + "] Starting checkout pipeline...");
+        PaymentResult result = gateway.charge(amount, currency);
+        if (result.success()) {
+            System.out.println("[Order #" + orderId + "] Verified TX: " + result.transactionId());
+        }
+        return result;
+    }
 }
 
-async function handleCheckout(processor: PaymentProcessor) {
-  await processor.processOrder("ORD-9842", 149.99, "USD");
+class StripePaymentProcessor extends PaymentProcessor {
+    @Override
+    protected PaymentGateway createGateway() { return new StripeGateway(); }
 }
 
-handleCheckout(new StripePaymentProcessor());
-handleCheckout(new PayPalPaymentProcessor());`;
-
-export const notificationFactoryCode = `export interface NotificationChannel {
-  send(recipient: string, message: string): Promise<void>;
+class PayPalPaymentProcessor extends PaymentProcessor {
+    @Override
+    protected PaymentGateway createGateway() { return new PayPalGateway(); }
 }
 
-export class EmailChannel implements NotificationChannel {
-  public async send(recipient: string, message: string): Promise<void> {
-    console.log(\`[Email via SendGrid] Sending to \${recipient}: "\${message}"\`);
-  }
-}
-
-export class SMSChannel implements NotificationChannel {
-  public async send(recipient: string, message: string): Promise<void> {
-    console.log(\`[SMS via Twilio] Sending to \${recipient}: "\${message}"\`);
-  }
-}
-
-export class PushChannel implements NotificationChannel {
-  public async send(recipient: string, message: string): Promise<void> {
-    console.log(\`[Push via FCM] Pushing token \${recipient}: "\${message}"\`);
-  }
-}
-
-export abstract class NotificationDispatcher {
-  protected abstract createChannel(): NotificationChannel;
-
-  public async dispatchAlert(user: { contact: string }, alertText: string): Promise<void> {
-    const channel = this.createChannel();
-    const formattedMessage = \`[ALERT \${new Date().toLocaleTimeString()}]: \${alertText}\`;
-    await channel.send(user.contact, formattedMessage);
-  }
-}
-
-export class EmailDispatcher extends NotificationDispatcher {
-  protected createChannel(): NotificationChannel {
-    return new EmailChannel();
-  }
-}
-
-export class SMSDispatcher extends NotificationDispatcher {
-  protected createChannel(): NotificationChannel {
-    return new SMSChannel();
-  }
-}
-
-export class PushDispatcher extends NotificationDispatcher {
-  protected createChannel(): NotificationChannel {
-    return new PushChannel();
-  }
+public class Main {
+    public static void main(String[] args) {
+        PaymentProcessor stripe = new StripePaymentProcessor();
+        stripe.processOrder("ORD-9842", 149.99, "USD");
+        // Output: [Order #ORD-9842] Starting checkout pipeline...
+        // Output: [Stripe] Processing USD 149.99
+        // Output: [Order #ORD-9842] Verified TX: ch_stripe_101
+    }
 }`;
 
-export const registryFactoryCode = `export type ProviderType = "stripe" | "paypal" | "razorpay";
-
-export interface IPaymentService {
-  pay(amount: number): Promise<void>;
+export const notificationFactoryCode = `public interface NotificationChannel {
+    void send(String recipient, String message);
 }
 
-type PaymentConstructor = new () => IPaymentService;
-
-export class PaymentGatewayRegistry {
-  private static registry = new Map<ProviderType, PaymentConstructor>();
-
-  public static register(type: ProviderType, ctor: PaymentConstructor): void {
-    PaymentGatewayRegistry.registry.set(type, ctor);
-  }
-
-  public static create(type: ProviderType): IPaymentService {
-    const ConstructorClass = PaymentGatewayRegistry.registry.get(type);
-    if (!ConstructorClass) {
-      throw new Error(\`Unsupported payment provider: "\${type}"\`);
+class EmailChannel implements NotificationChannel {
+    @Override
+    public void send(String recipient, String message) {
+        System.out.println("[Email] Sending to " + recipient + ": " + message);
     }
-    return new ConstructorClass();
-  }
 }
 
-PaymentGatewayRegistry.register("stripe", class implements IPaymentService {
-  async pay(amount: number) { console.log(\`Paid \${amount} via Stripe\`); }
-});
+class SMSChannel implements NotificationChannel {
+    @Override
+    public void send(String recipient, String message) {
+        System.out.println("[SMS] Sending to " + recipient + ": " + message);
+    }
+}
 
-PaymentGatewayRegistry.register("paypal", class implements IPaymentService {
-  async pay(amount: number) { console.log(\`Paid \${amount} via PayPal\`); }
-});
+class PushChannel implements NotificationChannel {
+    @Override
+    public void send(String recipient, String message) {
+        System.out.println("[Push] Sending to token " + recipient + ": " + message);
+    }
+}
 
-const gateway = PaymentGatewayRegistry.create("stripe");
-gateway.pay(500);`;
+abstract class NotificationDispatcher {
+    protected abstract NotificationChannel createChannel();
 
+    public void dispatchAlert(String contact, String alertText) {
+        NotificationChannel channel = createChannel();
+        channel.send(contact, "[ALERT]: " + alertText);
+    }
+}
+
+class EmailDispatcher extends NotificationDispatcher {
+    @Override
+    protected NotificationChannel createChannel() { return new EmailChannel(); }
+}
+
+class SMSDispatcher extends NotificationDispatcher {
+    @Override
+    protected NotificationChannel createChannel() { return new SMSChannel(); }
+}
+
+class PushDispatcher extends NotificationDispatcher {
+    @Override
+    protected NotificationChannel createChannel() { return new PushChannel(); }
+}
+
+// Usage:
+// NotificationDispatcher alerts = new SMSDispatcher();
+// alerts.dispatchAlert("+91-9876543210", "OTP: 482910");
+// Output: [SMS] Sending to +91-9876543210: [ALERT]: OTP: 482910`;
+
+export const registryFactoryCode = `import java.util.EnumMap;
+import java.util.Map;
+import java.util.function.Supplier;
+
+enum ProviderType { STRIPE, PAYPAL, RAZORPAY }
+
+interface PaymentService {
+    void pay(double amount);
+}
+
+public class PaymentGatewayRegistry {
+    private static final Map<ProviderType, Supplier<PaymentService>> registry =
+        new EnumMap<>(ProviderType.class);
+
+    public static void register(ProviderType type, Supplier<PaymentService> creator) {
+        registry.put(type, creator);
+    }
+
+    public static PaymentService create(ProviderType type) {
+        Supplier<PaymentService> creator = registry.get(type);
+        if (creator == null) {
+            throw new IllegalArgumentException("Unsupported provider: " + type);
+        }
+        return creator.get();
+    }
+
+    public static void main(String[] args) {
+        register(ProviderType.STRIPE, () -> amount -> System.out.println("Paid " + amount + " via Stripe"));
+        register(ProviderType.PAYPAL, () -> amount -> System.out.println("Paid " + amount + " via PayPal"));
+
+        PaymentService gateway = create(ProviderType.STRIPE);
+        gateway.pay(500);
+        // Output: Paid 500.0 via Stripe
+    }
+}`;

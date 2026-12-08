@@ -165,7 +165,7 @@ const ARTICLES: ArticleLink[] = [
   {
     title: "Singleton Pattern: Taming the Global Instance",
     description:
-      "How to implement thread-safe, compile-time verified singletons in TypeScript, and why Dependency Injection offers a superior lifecycle model.",
+      "How to implement thread-safe, reflection-proof singletons in Java, and why Dependency Injection offers a superior lifecycle model.",
     category: "Creational Patterns",
     readTime: "10 MINS",
     href: "/blog/system-design/creational-patterns/singleton",
@@ -178,42 +178,6 @@ const ARTICLES: ArticleLink[] = [
     category: "Creational Patterns",
     readTime: "12 MINS",
     href: "/blog/system-design/creational-patterns/factory-method",
-    date: "NOV 2026",
-  },
-  {
-    title: "Encapsulation: Guarding State & Boundaries",
-    description:
-      "Why bundling data with methods is only the beginning. Enforcing state invariants, compile vs. runtime privacy, and stopping leaky abstractions in TypeScript.",
-    category: "Object-Oriented Design",
-    readTime: "12 MINS",
-    href: "/blog/system-design/object-oriented-programming/encapsulation",
-    date: "NOV 2026",
-  },
-  {
-    title: "Introduction to Object-Oriented Programming",
-    description:
-      "From procedural chaos to cohesive domain entities: a deep dive into encapsulation, abstraction, composition over inheritance, and polymorphism in TypeScript.",
-    category: "Software Engineering",
-    readTime: "14 MINS",
-    href: "/blog/system-design/object-oriented-programming/introduction-to-object-oriented-programming",
-    date: "NOV 2026",
-  },
-  {
-    title: "Introduction to Golang: Simple, Fast & Concurrent",
-    description:
-      "A systems developer&apos;s guide to Go: radical simplicity, pointer semantics without pointer arithmetic, interface polymorphism, and native concurrency with goroutines and channels.",
-    category: "Systems Programming",
-    readTime: "12 MINS",
-    href: "/blog/golang/introduction-to-golang",
-    date: "NOV 2026",
-  },
-  {
-    title: "Data Types in Golang: Primitives to Struct Alignment",
-    description:
-      "Master Go&apos;s type foundations: deterministic zero values, 24-byte slice headers, struct memory padding, escape analysis, and the subtle nil interface gotcha.",
-    category: "Systems Programming",
-    readTime: "14 MINS",
-    href: "/blog/golang/data-types",
     date: "NOV 2026",
   },
 ];
@@ -807,11 +771,11 @@ export default function Home() {
                 <div className="text-[13px] font-semibold mt-0.5 text-(--text)">Design Patterns</div>
               </Link>
               <Link
-                href="/blog/system-design/object-oriented-programming/introduction-to-object-oriented-programming"
+                href="/blog/java/oop-four-pillars"
                 className="group rounded-lg border bg-(--bg-2) p-3 text-left border-(--border) hover:border-(--text) transition-colors"
               >
                 <div className="font-mono text-[10px] text-(--text-3) group-hover:text-(--text) transition-colors">CATEGORY</div>
-                <div className="text-[13px] font-semibold mt-0.5 text-(--text)">Object-Oriented Design</div>
+                <div className="text-[13px] font-semibold mt-0.5 text-(--text)">Java &amp; OOP</div>
               </Link>
             </div>
           </Reveal>

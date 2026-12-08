@@ -26,7 +26,7 @@ const POSTS: Post[] = [
     topicGroup: "Creational Patterns",
     title: "Singleton Pattern: Taming the Global Instance",
     excerpt:
-      "How to implement thread-safe, compile-time verified singletons in TypeScript, why global state creates testing nightmares, and how to refactor cleanly toward Dependency Injection.",
+      "How to implement thread-safe, reflection-proof singletons in Java, why global state creates testing nightmares, and how to refactor cleanly toward Dependency Injection.",
     read: "10 MIN",
     href: "/blog/system-design/creational-patterns/singleton",
     featured: true,
@@ -45,30 +45,6 @@ const POSTS: Post[] = [
   },
   {
     id: "03",
-    date: "NOV 13, 2026",
-    isoDate: "2026-11-13",
-    tag: "OBJECT-ORIENTED DESIGN",
-    topicGroup: "Object-Oriented Design",
-    title: "Encapsulation: Guarding State & Boundaries",
-    excerpt:
-      "Why bundling data with methods is only the starting point. Discover how encapsulation enforces state invariants, shields business logic, and guards domain entities against leaky abstractions in TypeScript.",
-    read: "12 MIN",
-    href: "/blog/system-design/object-oriented-programming/encapsulation",
-  },
-  {
-    id: "04",
-    date: "NOV 12, 2026",
-    isoDate: "2026-11-12",
-    tag: "OBJECT-ORIENTED DESIGN",
-    topicGroup: "Object-Oriented Design",
-    title: "Introduction to Object-Oriented Programming",
-    excerpt:
-      "From procedural chaos to cohesive domain entities: a deep dive into encapsulation, abstraction, composition over inheritance, and polymorphism in TypeScript.",
-    read: "14 MIN",
-    href: "/blog/system-design/object-oriented-programming/introduction-to-object-oriented-programming",
-  },
-  {
-    id: "05",
     date: "NOV 11, 2026",
     isoDate: "2026-11-11",
     tag: "SYSTEM DESIGN",
@@ -80,7 +56,7 @@ const POSTS: Post[] = [
     href: "/blog/system-design/general/load-balancer",
   },
   {
-    id: "06",
+    id: "04",
     date: "NOV 05, 2026",
     isoDate: "2026-11-05",
     tag: "SYSTEM DESIGN",
@@ -92,7 +68,7 @@ const POSTS: Post[] = [
     href: "/blog/system-design/general/api-gateway",
   },
   {
-    id: "07",
+    id: "05",
     date: "NOV 07, 2026",
     isoDate: "2026-11-07",
     tag: "DISTRIBUTED SYSTEMS",
@@ -104,104 +80,205 @@ const POSTS: Post[] = [
     href: "/blog/system-design/database/cap-theorem",
   },
   {
-    id: "08",
-    date: "NOV 17, 2026",
-    isoDate: "2026-11-17",
-    tag: "GOLANG",
-    topicGroup: "Golang",
-    title: "Introduction to Golang: Simple, Fast & Concurrent",
+    id: "06",
+    date: "NOV 20, 2026",
+    isoDate: "2026-11-20",
+    tag: "REACT",
+    topicGroup: "React",
+    title: "Understanding State & the useState Hook in React",
     excerpt:
-      "A systems developer's guide to Go: radical simplicity, pointer semantics without pointer arithmetic, interface polymorphism, and native concurrency with goroutines and channels.",
-    read: "12 MIN",
-    href: "/blog/golang/introduction-to-golang",
+      "A simple, visual guide to React state: why regular variables don't trigger re-renders, how useState works under the hood, updater functions, and avoiding common mutation traps.",
+    read: "09 MIN",
+    href: "/blog/react/use-state-hook",
+  },
+  {
+    id: "07",
+    date: "DEC 04, 2026",
+    isoDate: "2026-12-04",
+    tag: "SPRING BOOT",
+    topicGroup: "Spring Boot",
+    title: "Introduction to Spring Boot: From Spring Framework to First API",
+    excerpt:
+      "A simple, beginner-friendly guide to Spring Boot: why it exists, how it differs from the classic Spring Framework, auto-configuration and starters, and building your first REST endpoint.",
+    read: "08 MIN",
+    href: "/blog/spring-boot/introduction",
+  },
+  {
+    id: "08",
+    date: "DEC 04, 2026",
+    isoDate: "2026-12-04",
+    tag: "SPRING BOOT",
+    topicGroup: "Spring Boot",
+    title: "Spring Boot Project Setup & Folder Structure",
+    excerpt:
+      "Bootstrapping a Spring Boot REST API with start.spring.io, choosing Maven vs. Gradle, organizing packages cleanly, and avoiding component scanning 404 traps.",
+    read: "09 MIN",
+    href: "/blog/spring-boot/project-setup-and-folder-structure",
   },
   {
     id: "09",
-    date: "NOV 17, 2026",
-    isoDate: "2026-11-17",
-    tag: "GOLANG",
-    topicGroup: "Golang",
-    title: "Data Types in Golang: Primitives, Slices & Memory Alignment",
+    date: "DEC 04, 2026",
+    isoDate: "2026-12-04",
+    tag: "JAVA",
+    topicGroup: "Java",
+    title: "Classes in Java: Blueprints for Your Code",
     excerpt:
-      "Master Go's type foundations: deterministic zero values, 24-byte slice headers, struct memory padding, escape analysis, and the subtle nil interface gotcha.",
-    read: "14 MIN",
-    href: "/blog/golang/data-types",
+      "A beginner-friendly guide to Java classes using everyday analogies—learn fields, methods, constructors, and the 'this' keyword without the jargon.",
+    read: "05 MIN",
+    href: "/blog/java/classes",
   },
   {
     id: "10",
-    date: "NOV 18, 2026",
-    isoDate: "2026-11-18",
-    tag: "GOLANG",
-    topicGroup: "Golang",
-    title: "Working with Databases in Go: PostgreSQL, pgx & sqlc",
+    date: "DEC 04, 2026",
+    isoDate: "2026-12-04",
+    tag: "JAVA",
+    topicGroup: "Java",
+    title: "Objects in Java: Bringing Classes to Life",
     excerpt:
-      "A straightforward guide to modern database development in Go: write raw SQL schema and CRUD queries, compile with sqlc for type safety, and connect with pgxpool without ORM complexity.",
-    read: "10 MIN",
-    href: "/blog/golang/working-with-database",
+      "Understand the difference between a class and an object, creating instances with 'new', using dot notation, and how object variables behave in memory.",
+    read: "05 MIN",
+    href: "/blog/java/objects",
   },
   {
     id: "11",
-    date: "NOV 18, 2026",
-    isoDate: "2026-11-18",
-    tag: "GOLANG",
-    topicGroup: "Golang",
-    title: "Arrays and Slices in Go: Internals, Capacity & Memory Leaks",
+    date: "DEC 04, 2026",
+    isoDate: "2026-12-04",
+    tag: "JAVA",
+    topicGroup: "Java",
+    title: "The Four Pillars of OOP in Java (Made Simple)",
     excerpt:
-      "Master the mechanics of Go slices: the 24-byte header, geometric append growth, the 3-index slice expression, shared backing array mutation hazards, and preventing subtle GC retention leaks.",
-    read: "11 MIN",
-    href: "/blog/golang/arrays-and-slices",
+      "A gentle, jargon-free walkthrough of Encapsulation, Abstraction, Inheritance, and Polymorphism in Java with real-world analogies and bite-sized examples.",
+    read: "07 MIN",
+    href: "/blog/java/oop-four-pillars",
+  },
+  {
+    id: "12",
+    date: "DEC 05, 2026",
+    isoDate: "2026-12-05",
+    tag: "JAVA",
+    topicGroup: "Java",
+    title: "Encapsulation",
+    excerpt:
+      "An easy-to-follow guide to encapsulation: hiding data with private fields, protecting and validating data and ensuring that a class can guarantee its own correctness, so no other code has to know how to keep it valid.",
+    read: "06 MIN",
+    href: "/blog/java/encapsulation",
+  },
+  {
+    id: "13",
+    date: "DEC 04, 2026",
+    isoDate: "2026-12-04",
+    tag: "JAVA",
+    topicGroup: "Java",
+    title: "Abstraction",
+    excerpt:
+      "Understand how abstract classes and interfaces hide complexity, when to choose each one, multiple interface implementation, and how Spring Boot relies on interfaces.",
+    read: "09 MIN",
+    href: "/blog/java/abstraction",
+  },
+  {
+    id: "14",
+    date: "DEC 04, 2026",
+    isoDate: "2026-12-04",
+    tag: "JAVA",
+    topicGroup: "Java",
+    title: "Inheritance in Java: Reusing & Extending Behavior",
+    excerpt:
+      "Learn extends, constructor chaining with super(), method overriding with @Override, the Object base class, final classes, and when to prefer composition.",
+    read: "09 MIN",
+    href: "/blog/java/inheritance",
+  },
+  {
+    id: "15",
+    date: "DEC 04, 2026",
+    isoDate: "2026-12-04",
+    tag: "JAVA",
+    topicGroup: "Java",
+    title: "Polymorphism in Java: Compile-Time vs. Runtime",
+    excerpt:
+      "Learn method overloading vs. method overriding, dynamic method dispatch, upcasting and safe instanceof downcasting, and replacing brittle if/else chains.",
+    read: "09 MIN",
+    href: "/blog/java/polymorphism",
+  },
+  {
+    id: "16",
+    date: "DEC 06, 2026",
+    isoDate: "2026-12-06",
+    tag: "JAVA",
+    topicGroup: "Java",
+    title: "Interfaces in Java: Contracts, Default Methods & Lambdas",
+    excerpt:
+      "A complete guide to Java interfaces: contract rules, multiple inheritance, default/static/private methods, resolving diamond conflicts, functional interfaces, and sealed types.",
+    read: "09 MIN",
+    href: "/blog/java/interfaces",
+  },
+  {
+    id: "17",
+    date: "DEC 06, 2026",
+    isoDate: "2026-12-06",
+    tag: "STRUCTURAL PATTERNS",
+    topicGroup: "Structural Patterns",
+    title: "Adapter Pattern in Java: Bridging Incompatible Interfaces",
+    excerpt:
+      "Connect incompatible legacy classes and third-party SDKs cleanly using the Object Adapter pattern in Java without modifying your core business logic.",
+    read: "07 MIN",
+    href: "/blog/system-design/structural-patterns/adapter",
   },
 ];
 
 const TOPICS = [
-  { name: "All", count: 11 },
+  { name: "All", count: 17 },
   { name: "Creational Patterns", count: 2 },
+  { name: "Structural Patterns", count: 1 },
   { name: "System Design", count: 2 },
-  { name: "Object-Oriented Design", count: 2 },
   { name: "Distributed Systems", count: 1 },
-  { name: "Golang", count: 4 },
+  { name: "React", count: 1 },
+  { name: "Spring Boot", count: 2 },
+  { name: "Java", count: 8 },
 ];
 
-const SINGLETON_HERO_CODE = `class DatabaseConnectionPool {
-  private static instance: DatabaseConnectionPool | null = null;
-  private readonly poolId: string;
-  private activeConnections = 0;
+const SINGLETON_HERO_CODE = `public class DatabaseConnectionPool {
+  private static volatile DatabaseConnectionPool instance;
+  private final String poolId;
+  private int activeConnections = 0;
 
-  private constructor() {
-    this.poolId = Math.random().toString(36).substring(2, 9);
+  private DatabaseConnectionPool() {
+    this.poolId = java.util.UUID.randomUUID().toString().substring(0, 7);
   }
 
-  public static getInstance(): DatabaseConnectionPool {
-    if (!DatabaseConnectionPool.instance) {
-      DatabaseConnectionPool.instance = new DatabaseConnectionPool();
+  public static DatabaseConnectionPool getInstance() {
+    if (instance == null) {
+      synchronized (DatabaseConnectionPool.class) {
+        if (instance == null) {
+          instance = new DatabaseConnectionPool();
+        }
+      }
     }
-    return DatabaseConnectionPool.instance;
+    return instance;
   }
 
-  public query(sql: string): { status: string; poolId: string } {
-    this.activeConnections++;
-    return { status: "OK", poolId: this.poolId };
+  public String query(String sql) {
+    activeConnections++;
+    return "OK (pool=" + poolId + ")";
   }
 }
 
-const db1 = DatabaseConnectionPool.getInstance();
-const db2 = DatabaseConnectionPool.getInstance();
+DatabaseConnectionPool db1 = DatabaseConnectionPool.getInstance();
+DatabaseConnectionPool db2 = DatabaseConnectionPool.getInstance();
+System.out.println(db1 == db2); // Output: true`;
 
-console.log(db1 === db2);`;
+const SIDEBAR_SNIPPET_CODE = `enum Provider { STRIPE, PAYPAL }
 
-const SIDEBAR_SNIPPET_CODE = `type PaymentProvider = "stripe" | "paypal" | "crypto";
+Map<Provider, Supplier<PaymentProcessor>> registry = new EnumMap<>(Provider.class);
 
-const registry = new Map<PaymentProvider, () => PaymentProcessor>();
+registry.put(Provider.STRIPE, StripeProcessor::new);
+registry.put(Provider.PAYPAL, PayPalProcessor::new);
 
-registry.set("stripe", () => new StripeProcessor());
-registry.set("paypal", () => new PayPalProcessor());
-
-export function getProcessor(provider: PaymentProvider): PaymentProcessor {
-  const factory = registry.get(provider);
-  if (!factory) {
-    throw new Error(\`Unsupported: \${provider}\`);
+public PaymentProcessor getProcessor(Provider provider) {
+  Supplier<PaymentProcessor> factory = registry.get(provider);
+  if (factory == null) {
+    throw new IllegalArgumentException("Unsupported: " + provider);
   }
-  return factory();
+  return factory.get();
 }`;
 
 export default function BlogPage() {
@@ -280,8 +357,8 @@ export default function BlogPage() {
         <div className="col-span-12 mt-10 lg:col-span-7 lg:mt-0 lg:pl-8">
           <Reveal delay={120}>
             <CodeBlock
-              filename="DatabaseConnectionPool.ts"
-              langLabel="TypeScript"
+              filename="DatabaseConnectionPool.java"
+              langLabel="Java"
               code={SINGLETON_HERO_CODE}
               className="my-0 shadow-xs"
             />
@@ -506,8 +583,8 @@ export default function BlogPage() {
                   </Link>
                 </div>
                 <CodeBlock
-                  filename="registry-factory.ts"
-                  langLabel="TypeScript"
+                  filename="PaymentRegistry.java"
+                  langLabel="Java"
                   code={SIDEBAR_SNIPPET_CODE}
                   className="mt-4 mb-0"
                 />

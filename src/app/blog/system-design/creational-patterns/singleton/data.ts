@@ -13,8 +13,8 @@ export const tableOfContent = [
   },
   {
     num: "03",
-    id: "idiomatic-typescript-implementation",
-    label: "Idiomatic TypeScript Implementation",
+    id: "idiomatic-java-implementation",
+    label: "Idiomatic Java Implementation",
   },
   {
     num: "04",
@@ -23,8 +23,8 @@ export const tableOfContent = [
   },
   {
     num: "05",
-    id: "the-javascript-twist-modules-as-singletons",
-    label: "The JavaScript Twist: ES Modules",
+    id: "the-java-twist-enum-singletons",
+    label: "The Java Twist: Enum Singletons",
   },
   {
     num: "06",
@@ -46,7 +46,7 @@ export const tableOfContent = [
 export const calloutSingleton = [
   {
     k: "THE HIGHLANDER RULE",
-    d: "There can only be one. The Singleton guarantees a class has exactly one instance throughout the entire application lifecycle and offers a global access point to it.",
+    d: "There can only be one. The Singleton guarantees a class has exactly one instance throughout the entire JVM lifecycle and offers a global access point to it.",
     bad: false,
     title: "RULE",
   },
@@ -55,154 +55,182 @@ export const calloutSingleton = [
 export const calloutAntiPattern = [
   {
     k: "GLOBAL STATE IN DISGUISE",
-    d: "When abused, singletons turn into glorified global variables that hide architectural dependencies, tightly couple modules, and cause state leakage across automated unit tests.",
+    d: "When abused, singletons turn into glorified global variables that hide architectural dependencies, tightly couple modules, and cause state leakage across automated JUnit tests.",
     bad: true,
     title: "ALERT",
   },
 ];
 
 export const breadcrumbs = [
-  { link: "/blog/system-design", text: "System Design" },
-  { link: "/blog/system-design/creational-patterns", text: "Creational Patterns" },
+  { link: "/blog", text: "Blog" },
+  { link: "/blog/system-design/creational-patterns/singleton", text: "Creational Patterns" },
   { link: "", text: "Singleton Pattern" },
 ];
 
-export const classicSingletonCode = `class DatabaseConnectionPool {
-  private static instance: DatabaseConnectionPool | null = null;
-  private readonly poolId: string;
-  private activeConnections = 0;
+export const classicSingletonCode = `import java.util.UUID;
 
-  private constructor() {
-    this.poolId = Math.random().toString(36).substring(2, 9);
-    console.log(\`[DB Pool] Initialized connection pool #\${this.poolId}\`);
-  }
+public class DatabaseConnectionPool {
+    // 'volatile' guarantees threads never read a half-constructed instance
+    private static volatile DatabaseConnectionPool instance;
+    private final String poolId;
+    private int activeConnections = 0;
 
-  public static getInstance(): DatabaseConnectionPool {
-    if (!DatabaseConnectionPool.instance) {
-      DatabaseConnectionPool.instance = new DatabaseConnectionPool();
+    private DatabaseConnectionPool() {
+        this.poolId = UUID.randomUUID().toString().substring(0, 7);
+        System.out.println("[DB Pool] Initialized connection pool #" + poolId);
     }
-    return DatabaseConnectionPool.instance;
-  }
 
-  public query(sql: string): { status: string; poolId: string } {
-    this.activeConnections++;
-    return { status: "OK", poolId: this.poolId };
-  }
-}
-
-const db1 = DatabaseConnectionPool.getInstance();
-const db2 = DatabaseConnectionPool.getInstance();
-
-console.log(db1 === db2);`;
-
-export const configManagerCode = `interface AppConfig {
-  readonly port: number;
-  readonly environment: "development" | "staging" | "production";
-  readonly databaseUrl: string;
-  readonly jwtSecret: string;
-  readonly featureFlags: Record<string, boolean>;
-}
-
-export class ConfigurationManager {
-  private static instance: ConfigurationManager | null = null;
-  private readonly config: Readonly<AppConfig>;
-
-  private constructor() {
-    this.config = Object.freeze({
-      port: Number(process.env.PORT) || 3000,
-      environment: (process.env.NODE_ENV as AppConfig["environment"]) || "development",
-      databaseUrl: process.env.DATABASE_URL || "postgres://localhost:5432/production_app",
-      jwtSecret: process.env.JWT_SECRET || "super-secure-secret-token",
-      featureFlags: {
-        newCheckoutFlow: process.env.FEATURE_NEW_CHECKOUT === "true",
-        aiAssistant: process.env.FEATURE_AI_ASSISTANT === "true",
-      },
-    });
-  }
-
-  public static getInstance(): ConfigurationManager {
-    if (!ConfigurationManager.instance) {
-      ConfigurationManager.instance = new ConfigurationManager();
+    // Thread-safe Double-Checked Locking
+    public static DatabaseConnectionPool getInstance() {
+        if (instance == null) {
+            synchronized (DatabaseConnectionPool.class) {
+                if (instance == null) {
+                    instance = new DatabaseConnectionPool();
+                }
+            }
+        }
+        return instance;
     }
-    return ConfigurationManager.instance;
-  }
 
-  public get<K extends keyof AppConfig>(key: K): AppConfig[K] {
-    return this.config[key];
-  }
-}
-
-const config = ConfigurationManager.getInstance();
-const port = config.get("port");
-const isAiEnabled = config.get("featureFlags").aiAssistant;`;
-
-export const loggerCode = `export class TelemetryLogger {
-  private static instance: TelemetryLogger | null = null;
-  private logsQueue: Array<{ timestamp: string; level: string; msg: string }> = [];
-  private flushTimer: NodeJS.Timeout | null = null;
-
-  private constructor() {
-    this.flushTimer = setInterval(() => this.flush(), 5000);
-  }
-
-  public static getInstance(): TelemetryLogger {
-    if (!TelemetryLogger.instance) {
-      TelemetryLogger.instance = new TelemetryLogger();
+    public String query(String sql) {
+        activeConnections++;
+        return "OK (pool=" + poolId + ", active=" + activeConnections + ")";
     }
-    return TelemetryLogger.instance;
-  }
 
-  public log(level: "INFO" | "WARN" | "ERROR", msg: string): void {
-    this.logsQueue.push({
-      timestamp: new Date().toISOString(),
-      level,
-      msg,
-    });
-  }
+    public static void main(String[] args) {
+        DatabaseConnectionPool db1 = DatabaseConnectionPool.getInstance();
+        DatabaseConnectionPool db2 = DatabaseConnectionPool.getInstance();
 
-  private flush(): void {
-    if (this.logsQueue.length === 0) return;
-    const batch = [...this.logsQueue];
-    this.logsQueue = [];
-    console.log(\`[Telemetry] Flushed \${batch.length} log events to aggregator\`);
-  }
+        System.out.println("Same instance? " + (db1 == db2));
+        // Output: [DB Pool] Initialized connection pool #a4f9c12
+        // Output: Same instance? true
+    }
 }`;
 
-export const esModuleCode = `interface AppSettings {
-  apiUrl: string;
-  retries: number;
+export const configManagerCode = `import java.util.Map;
+
+public class ConfigurationManager {
+    private static volatile ConfigurationManager instance;
+
+    private final int port;
+    private final String environment;
+    private final String databaseUrl;
+    private final Map<String, Boolean> featureFlags;
+
+    private ConfigurationManager() {
+        this.port = Integer.parseInt(System.getenv().getOrDefault("PORT", "8080"));
+        this.environment = System.getenv().getOrDefault("APP_ENV", "development");
+        this.databaseUrl = System.getenv().getOrDefault(
+            "DATABASE_URL", "jdbc:postgresql://localhost:5432/app"
+        );
+        this.featureFlags = Map.of(
+            "newCheckoutFlow", Boolean.parseBoolean(System.getenv("FEATURE_NEW_CHECKOUT")),
+            "aiAssistant", Boolean.parseBoolean(System.getenv("FEATURE_AI_ASSISTANT"))
+        );
+    }
+
+    public static ConfigurationManager getInstance() {
+        if (instance == null) {
+            synchronized (ConfigurationManager.class) {
+                if (instance == null) instance = new ConfigurationManager();
+            }
+        }
+        return instance;
+    }
+
+    public int port() { return port; }
+    public String environment() { return environment; }
+    public boolean isFeatureEnabled(String key) { return featureFlags.getOrDefault(key, false); }
 }
 
-class SettingsService {
-  public settings: AppSettings = {
-    apiUrl: "https://api.domain.com",
-    retries: 3,
-  };
+// Usage anywhere:
+// ConfigurationManager config = ConfigurationManager.getInstance();
+// int port = config.port(); // Output: 8080`;
+
+export const loggerCode = `import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Queue;
+import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+
+public class TelemetryLogger {
+    private final Queue<String> logsQueue = new ConcurrentLinkedQueue<>();
+
+    // Bill Pugh Static Inner Helper: thread-safe & lazy without synchronized overhead
+    private static class Holder {
+        private static final TelemetryLogger INSTANCE = new TelemetryLogger();
+    }
+
+    private TelemetryLogger() {
+        var scheduler = Executors.newSingleThreadScheduledExecutor();
+        scheduler.scheduleAtFixedRate(this::flush, 5, 5, TimeUnit.SECONDS);
+    }
+
+    public static TelemetryLogger getInstance() {
+        return Holder.INSTANCE;
+    }
+
+    public void log(String level, String msg) {
+        logsQueue.offer(Instant.now() + " [" + level + "] " + msg);
+    }
+
+    private void flush() {
+        if (logsQueue.isEmpty()) return;
+        List<String> batch = new ArrayList<>();
+        String item;
+        while ((item = logsQueue.poll()) != null) {
+            batch.add(item);
+        }
+        System.out.println("[Telemetry] Flushed " + batch.size() + " log events");
+    }
+}`;
+
+export const enumSingletonCode = `// Joshua Bloch's Effective Java pattern: Reflection-proof & Serialization-safe!
+public enum AppSettings {
+    INSTANCE;
+
+    private final String apiUrl = "https://api.domain.com";
+    private final int retries = 3;
+
+    public String getApiUrl() { return apiUrl; }
+    public int getRetries() { return retries; }
 }
 
-export const settings = new SettingsService();`;
+public class Main {
+    public static void main(String[] args) {
+        AppSettings s1 = AppSettings.INSTANCE;
+        AppSettings s2 = AppSettings.INSTANCE;
 
-export const diContainerCode = `import { singleton, container } from "tsyringe";
+        System.out.println("Same ref: " + (s1 == s2) + " | API: " + s1.getApiUrl());
+        // Output: Same ref: true | API: https://api.domain.com
+    }
+}`;
 
-export interface ICacheManager {
-  get(key: string): Promise<string | null>;
-  set(key: string, value: string): Promise<void>;
+export const diContainerCode = `import org.springframework.stereotype.Service;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+public interface CacheManager {
+    String get(String key);
+    void set(String key, String value);
 }
 
-@singleton()
-export class RedisCacheManager implements ICacheManager {
-  private cache = new Map<string, string>();
+// Normal public class: Spring's DI container manages the single instance!
+@Service
+public class RedisCacheManager implements CacheManager {
+    private final Map<String, String> cache = new ConcurrentHashMap<>();
 
-  public async get(key: string): Promise<string | null> {
-    return this.cache.get(key) ?? null;
-  }
+    @Override
+    public String get(String key) {
+        return cache.get(key);
+    }
 
-  public async set(key: string, value: string): Promise<void> {
-    this.cache.set(key, value);
-  }
+    @Override
+    public void set(String key, String value) {
+        cache.put(key, value);
+    }
 }
 
-const cache1 = container.resolve(RedisCacheManager);
-const cache2 = container.resolve(RedisCacheManager);
-console.log(cache1 === cache2);`;
-
+// Inject CacheManager via constructor—easy to unit-test with a mock!`;
