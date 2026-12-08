@@ -271,10 +271,22 @@ const POSTS: Post[] = [
     read: "04 MIN",
     href: "/blog/data-structures-and-algorithms/o-n-squared",
   },
+  {
+    id: "22",
+    date: "DEC 08, 2026",
+    isoDate: "2026-12-08",
+    tag: "DSA",
+    topicGroup: "Data Structures & Algorithms",
+    title: "Big O: Drop Non-Dominants Explained Simply",
+    excerpt:
+      "Why O(n² + n) simplifies straight to O(n²)—trace nested loops plus a standalone loop in Java and see why smaller terms become irrelevant.",
+    read: "04 MIN",
+    href: "/blog/data-structures-and-algorithms/drop-non-dominants",
+  },
 ];
 
 const TOPICS = [
-  { name: "All", count: 21 },
+  { name: "All", count: 22 },
   { name: "Creational Patterns", count: 2 },
   { name: "Structural Patterns", count: 1 },
   { name: "System Design", count: 2 },
@@ -282,7 +294,7 @@ const TOPICS = [
   { name: "React", count: 1 },
   { name: "Spring Boot", count: 2 },
   { name: "Java", count: 8 },
-  { name: "Data Structures & Algorithms", count: 4 },
+  { name: "Data Structures & Algorithms", count: 5 },
 ];
 
 const SINGLETON_HERO_CODE = `public class DatabaseConnectionPool {
