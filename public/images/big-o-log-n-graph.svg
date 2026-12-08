@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#f5f5f5"/>
+  <rect x="24" y="24" width="1232" height="672" rx="16" fill="#fafafa" stroke="#e2e2e2" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="640" y="96" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="46" font-weight="700" fill="#111111" letter-spacing="-1">O(log n) vs. Other Big O Curves</text>
+  <text x="640" y="136" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" fill="#555555">Nearly flat and super efficient—second only to O(1) Constant Time.</text>
+
+  <!-- Chart Area -->
+  <rect x="140" y="180" width="760" height="420" rx="10" fill="#ffffff" stroke="#dcdcdc" stroke-width="1.5"/>
+
+  <!-- Grid -->
+  <line x1="140" y1="285" x2="900" y2="285" stroke="#f0f0f0" stroke-width="1"/>
+  <line x1="140" y1="390" x2="900" y2="390" stroke="#f0f0f0" stroke-width="1"/>
+  <line x1="140" y1="495" x2="900" y2="495" stroke="#f0f0f0" stroke-width="1"/>
+  <line x1="330" y1="180" x2="330" y2="600" stroke="#f0f0f0" stroke-width="1"/>
+  <line x1="520" y1="180" x2="520" y2="600" stroke="#f0f0f0" stroke-width="1"/>
+  <line x1="710" y1="180" x2="710" y2="600" stroke="#f0f0f0" stroke-width="1"/>
+
+  <!-- Axes -->
+  <line x1="140" y1="180" x2="140" y2="600" stroke="#222222" stroke-width="2.5"/>
+  <line x1="140" y1="600" x2="900" y2="600" stroke="#222222" stroke-width="2.5"/>
+
+  <!-- O(n^2) -->
+  <path d="M 140 600 Q 300 565, 390 190" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- O(n log n) -->
+  <path d="M 140 600 Q 480 480, 740 190" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- O(n) -->
+  <line x1="140" y1="600" x2="875" y2="320" stroke="#3b82f6" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- O(log n) Highlighted -->
+  <path d="M 140 600 Q 250 515, 880 495" fill="none" stroke="#059669" stroke-width="5.5" stroke-linecap="round"/>
+  <rect x="740" y="446" width="128" height="38" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="804" y="471" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700" fill="#065f46">O(log n)</text>
+
+  <!-- O(1) -->
+  <line x1="140" y1="576" x2="880" y2="576" stroke="#10b981" stroke-width="3.5" stroke-dasharray="8 6"/>
+
+  <!-- Axis Labels -->
+  <text x="520" y="652" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="600" fill="#333333">n (INPUT SIZE) ──►</text>
+  <text x="88" y="390" text-anchor="middle" transform="rotate(-90 88 390)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="600" fill="#333333">OPERATIONS ──►</text>
+
+  <!-- Right Legend Panel -->
+  <rect x="932" y="180" width="276" height="420" rx="12" fill="#ffffff" stroke="#dcdcdc" stroke-width="1.5"/>
+  <text x="962" y="224" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" fill="#777777" letter-spacing="1.2">THE BIG FIVE</text>
+
+  <circle cx="972" cy="272" r="7" fill="#ef4444"/>
+  <text x="990" y="278" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#111111">O(n²)</text>
+  <text x="990" y="300" font-family="Inter, sans-serif" font-size="14" fill="#666666">Nested loops</text>
+
+  <circle cx="972" cy="342" r="7" fill="#f59e0b"/>
+  <text x="990" y="348" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#111111">O(n log n)</text>
+  <text x="990" y="370" font-family="Inter, sans-serif" font-size="14" fill="#666666">Merge &amp; Quick Sort</text>
+
+  <circle cx="972" cy="412" r="7" fill="#3b82f6"/>
+  <text x="990" y="418" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#111111">O(n)</text>
+  <text x="990" y="440" font-family="Inter, sans-serif" font-size="14" fill="#666666">Single loop</text>
+
+  <circle cx="972" cy="482" r="7" fill="#059669"/>
+  <text x="990" y="488" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#065f46">O(log n)</text>
+  <text x="990" y="510" font-family="Inter, sans-serif" font-size="14" fill="#047857">Binary search (Halving)</text>
+
+  <circle cx="972" cy="552" r="7" fill="#10b981"/>
+  <text x="990" y="558" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#111111">O(1)</text>
+  <text x="990" y="580" font-family="Inter, sans-serif" font-size="14" fill="#666666">Constant time</text>
+</svg>

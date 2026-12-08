@@ -295,10 +295,22 @@ const POSTS: Post[] = [
     read: "04 MIN",
     href: "/blog/data-structures-and-algorithms/o-1",
   },
+  {
+    id: "24",
+    date: "DEC 08, 2026",
+    isoDate: "2026-12-08",
+    tag: "DSA",
+    topicGroup: "Data Structures & Algorithms",
+    title: "Big O: O(log n) Logarithmic Time Explained Simply",
+    excerpt:
+      "Learn why O(log n) is so fast—cut sorted arrays in half to search 8 items in 3 steps or 2+ billion items in just 31 steps, plus Binary Search in Java.",
+    read: "05 MIN",
+    href: "/blog/data-structures-and-algorithms/o-log-n",
+  },
 ];
 
 const TOPICS = [
-  { name: "All", count: 23 },
+  { name: "All", count: 24 },
   { name: "Creational Patterns", count: 2 },
   { name: "Structural Patterns", count: 1 },
   { name: "System Design", count: 2 },
@@ -306,7 +318,7 @@ const TOPICS = [
   { name: "React", count: 1 },
   { name: "Spring Boot", count: 2 },
   { name: "Java", count: 8 },
-  { name: "Data Structures & Algorithms", count: 6 },
+  { name: "Data Structures & Algorithms", count: 7 },
 ];
 
 const SINGLETON_HERO_CODE = `public class DatabaseConnectionPool {
