@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#f5f5f5"/>
+  <rect x="24" y="24" width="1232" height="672" rx="16" fill="#fafafa" stroke="#e2e2e2" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="640" y="98" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="46" font-weight="700" fill="#111111" letter-spacing="-1">Different Terms for Inputs: a &amp; b ≠ n</text>
+  <text x="640" y="138" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" fill="#555555">Two independent inputs cannot be collapsed into a single variable n.</text>
+
+  <!-- Left Card: Single Input (n) -->
+  <rect x="96" y="192" width="520" height="428" rx="12" fill="#ffffff" stroke="#dcdcdc" stroke-width="1.5"/>
+  <text x="136" y="242" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" fill="#777777" letter-spacing="1.2">ONE INPUT: printItems(int n)</text>
+  <text x="136" y="286" font-family="Inter, sans-serif" font-size="28" font-weight="700" fill="#111111">Same Variable n</text>
+
+  <!-- Sequential n -->
+  <rect x="136" y="320" width="440" height="114" rx="10" fill="#f3f4f6" stroke="#e5e7eb"/>
+  <text x="160" y="356" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="600" fill="#555555">Sequential loops (n + n)</text>
+  <text x="160" y="402" font-family="ui-monospace, Menlo, monospace" font-size="24" font-weight="700" fill="#111111">O(2n) ──► O(n)</text>
+
+  <!-- Nested n -->
+  <rect x="136" y="458" width="440" height="114" rx="10" fill="#f3f4f6" stroke="#e5e7eb"/>
+  <text x="160" y="494" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="600" fill="#555555">Nested loops (n × n)</text>
+  <text x="160" y="540" font-family="ui-monospace, Menlo, monospace" font-size="24" font-weight="700" fill="#111111">O(n²)</text>
+
+  <!-- Right Card: Two Inputs (a, b) -->
+  <rect x="664" y="192" width="520" height="428" rx="12" fill="#ffffff" stroke="#111111" stroke-width="2.5"/>
+  <text x="704" y="242" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" fill="#111111" letter-spacing="1.2">TWO INPUTS: printItems(int a, int b)</text>
+  <text x="704" y="286" font-family="Inter, sans-serif" font-size="28" font-weight="700" fill="#111111">Separate Terms a &amp; b</text>
+
+  <!-- Sequential a + b -->
+  <rect x="704" y="320" width="440" height="114" rx="10" fill="#111111"/>
+  <text x="728" y="356" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="600" fill="#d1d5db">Sequential loops (a then b)</text>
+  <text x="728" y="402" font-family="ui-monospace, Menlo, monospace" font-size="24" font-weight="700" fill="#34d399">O(a + b)  (Cannot simplify!)</text>
+
+  <!-- Nested a * b -->
+  <rect x="704" y="458" width="440" height="114" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="728" y="494" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="600" fill="#1e40af">Nested loops (a × b)</text>
+  <text x="728" y="540" font-family="ui-monospace, Menlo, monospace" font-size="24" font-weight="700" fill="#1d4ed8">O(a * b)  (Not O(n²)!)</text>
+</svg>

@@ -307,10 +307,22 @@ const POSTS: Post[] = [
     read: "05 MIN",
     href: "/blog/data-structures-and-algorithms/o-log-n",
   },
+  {
+    id: "25",
+    date: "DEC 08, 2026",
+    isoDate: "2026-12-08",
+    tag: "DSA",
+    topicGroup: "Data Structures & Algorithms",
+    title: "Big O: Different Terms for Inputs",
+    excerpt:
+      "Avoid the classic interview gotcha: why loops over two independent inputs (a and b) stay O(a + b) or O(a * b) instead of simplifying to O(n) or O(n²).",
+    read: "04 MIN",
+    href: "/blog/data-structures-and-algorithms/different-terms-for-inputs",
+  },
 ];
 
 const TOPICS = [
-  { name: "All", count: 24 },
+  { name: "All", count: 25 },
   { name: "Creational Patterns", count: 2 },
   { name: "Structural Patterns", count: 1 },
   { name: "System Design", count: 2 },
@@ -318,7 +330,7 @@ const TOPICS = [
   { name: "React", count: 1 },
   { name: "Spring Boot", count: 2 },
   { name: "Java", count: 8 },
-  { name: "Data Structures & Algorithms", count: 7 },
+  { name: "Data Structures & Algorithms", count: 8 },
 ];
 
 const SINGLETON_HERO_CODE = `public class DatabaseConnectionPool {
