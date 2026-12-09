@@ -50,6 +50,13 @@ export default function Header() {
             >
               About
             </Link>
+            <a
+              href="/Prakash_Singh_Choudhary_Resume.pdf"
+              download="Prakash_Singh_Choudhary_Resume.pdf"
+              className="text-[13px] font-normal tracking-[-0.01em] text-(--text-2) hover:text-(--text) transition-colors"
+            >
+              Resume ↓
+            </a>
           </nav>
         </div>
 
@@ -107,6 +114,14 @@ export default function Header() {
             >
               About
             </Link>
+            <a
+              href="/Prakash_Singh_Choudhary_Resume.pdf"
+              download="Prakash_Singh_Choudhary_Resume.pdf"
+              onClick={() => setMenuOpen(false)}
+              className="text-(--text-2) hover:text-(--text)"
+            >
+              Resume ↓
+            </a>
           </nav>
         </div>
       )}

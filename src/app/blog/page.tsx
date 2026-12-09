@@ -610,6 +610,14 @@ export default function BlogPage() {
                       >
                         PORTFOLIO
                       </Link>
+                      <span className="text-(--border-strong)">/</span>
+                      <a
+                        href="/Prakash_Singh_Choudhary_Resume.pdf"
+                        download="Prakash_Singh_Choudhary_Resume.pdf"
+                        className="underline underline-offset-4 decoration-(--border-strong) hover:text-(--text) transition-colors"
+                      >
+                        RESUME
+                      </a>
                     </div>
                   </div>
                 </div>

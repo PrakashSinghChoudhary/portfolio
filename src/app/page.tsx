@@ -282,6 +282,13 @@ export default function Home() {
                   Read Technical Blog →
                 </Link>
                 <a
+                  href="/Prakash_Singh_Choudhary_Resume.pdf"
+                  download="Prakash_Singh_Choudhary_Resume.pdf"
+                  className="inline-flex h-11 items-center justify-center rounded-full border border-(--border-strong) bg-(--bg-2) px-6 text-[13px] font-medium text-(--text) hover:border-(--text) transition-colors"
+                >
+                  Download Resume ↓
+                </a>
+                <a
                   href="https://github.com/PrakashSinghChoudhary"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -431,6 +438,88 @@ export default function Home() {
                 </div>
               </div>
             </Reveal>
+          </div>
+        </section>
+
+        {/* WORK EXPERIENCE & RESUME */}
+        <section id="experience" className="scroll-mt-20 border-b py-16 md:py-20 border-(--border)">
+          <Reveal delay={0}>
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+              <div>
+                <div className="flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-(--text-3) font-semibold uppercase">
+                  <span>CAREER TIMELINE</span>
+                  <span>/</span>
+                  <span>RESUME</span>
+                </div>
+                <h2 className="mt-2 text-[26px] font-semibold tracking-[-0.03em] md:text-[34px]">
+                  Work Experience
+                </h2>
+                <p className="mt-2 text-[14px] text-(--text-2) max-w-[54ch]">
+                  7 years of hands-on full-stack software engineering across enterprise ticketing systems, AWS Private VPC migrations, and high-throughput telemetry platforms.
+                </p>
+              </div>
+              <a
+                href="/Prakash_Singh_Choudhary_Resume.pdf"
+                download="Prakash_Singh_Choudhary_Resume.pdf"
+                className="inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-(--text) px-5 font-mono text-[12px] font-medium text-(--bg) transition-opacity hover:opacity-90 w-fit"
+              >
+                Download Resume (PDF) ↓
+              </a>
+            </div>
+          </Reveal>
+
+          <div className="mt-10 divide-y border-y border-(--border)">
+            {[
+              {
+                role: "Senior Software Engineer",
+                company: "Xoriant (Client: Zendesk)",
+                period: "04/2025 – 02/2026",
+                summary:
+                  "Enhanced core enterprise ticketing workflows and contributed to Zendesk's internal data migration tooling in cross-functional Agile teams.",
+              },
+              {
+                role: "Application Developer",
+                company: "Evoilve",
+                period: "02/2021 – 03/2025",
+                summary:
+                  "Lead Maintainer for the Well Integrity & Lifecycle Management platform (Vue.js, Laravel); awarded for AWS cost-optimization migration and end-to-end Private VPC security isolation.",
+              },
+              {
+                role: "Full Stack Developer",
+                company: "Conexstra Technologies",
+                period: "06/2020 – 01/2021",
+                summary:
+                  "Architected real-time Driver Monitoring & Tracking ingestion services, cut SQL/NoSQL query load times by 20%, and built Python team automation scripts.",
+              },
+              {
+                role: "WordPress & Junior Web Developer",
+                company: "HyperDestech & LightYearMagic Design Studio",
+                period: "02/2019 – 05/2020",
+                summary:
+                  "Delivered 20+ client UI & e-commerce apps, mentored 4+ junior developers, and improved frontend load speed by 25% via asset and code optimization.",
+              },
+            ].map((item, idx) => (
+              <Reveal key={item.company} delay={idx * 50}>
+                <div className="py-6 flex flex-col md:flex-row md:items-baseline md:justify-between gap-3">
+                  <div className="max-w-2xl">
+                    <div className="flex flex-wrap items-baseline gap-2">
+                      <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-(--text)">
+                        {item.role}
+                      </h3>
+                      <span className="font-mono text-[12px] text-(--text-2)">
+                        | {item.company}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-[14px] leading-relaxed text-(--text-2)">
+                      {item.summary}
+                    </p>
+                  </div>
+                  <div className="font-mono text-[11px] text-(--text-3) shrink-0">
+                    {item.period}
+                  </div>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </section>
 
@@ -856,6 +945,13 @@ export default function Home() {
                     />
                   </svg>
                   <span>Email Me</span>
+                </a>
+                <a
+                  href="/Prakash_Singh_Choudhary_Resume.pdf"
+                  download="Prakash_Singh_Choudhary_Resume.pdf"
+                  className="inline-flex h-11 items-center justify-center rounded-full border border-(--border-strong) bg-(--bg) px-5 text-[13px] font-medium text-(--text) hover:border-(--text) transition-colors text-center"
+                >
+                  Download Resume ↓
                 </a>
                 <a
                   href="https://github.com/PrakashSinghChoudhary"

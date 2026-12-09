@@ -105,15 +105,24 @@ export default function AboutPage() {
 
             <div className="grid md:grid-cols-3 gap-4 pt-2">
               <Reveal delay={50} className="flex flex-col h-full">
-                <div className="p-5 rounded-xl tech-pill h-full">
-                  <div className="text-sm font-mono text-zinc-400 mb-2">
-                    01 / Resume
+                <a
+                  href="/Prakash_Singh_Choudhary_Resume.pdf"
+                  download="Prakash_Singh_Choudhary_Resume.pdf"
+                  className="group p-5 rounded-xl tech-pill h-full flex flex-col justify-between transition-colors hover:border-zinc-400 dark:hover:border-zinc-600"
+                >
+                  <div>
+                    <div className="text-sm font-mono text-zinc-400 mb-2">
+                      01 / Resume
+                    </div>
+                    <p className="font-medium">Where I&apos;ve been</p>
+                    <p className="text-sm opacity-70 mt-1">
+                      7 years of full-stack engineering experience, education, and cloud architecture.
+                    </p>
                   </div>
-                  <p className="font-medium">Where I&apos;ve been</p>
-                  <p className="text-sm opacity-70 mt-1">
-                    My experience, education, and the teams I&apos;ve worked with.
-                  </p>
-                </div>
+                  <span className="mt-4 inline-block font-mono text-xs underline underline-offset-4">
+                    Download Resume (PDF) ↓
+                  </span>
+                </a>
               </Reveal>
 
               <Reveal delay={130} className="flex flex-col h-full">
@@ -152,6 +161,58 @@ export default function AboutPage() {
           </section>
 
           <Reveal delay={0}>
+            <section className="space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                  <h2 className="text-2xl font-medium">Resume &amp; Career Highlights</h2>
+                  <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
+                    Bachelor&apos;s in Computer Science (Mumbai University) • 7 Years Experience (02/2019 – 02/2026)
+                  </p>
+                </div>
+                <a
+                  href="/Prakash_Singh_Choudhary_Resume.pdf"
+                  download="Prakash_Singh_Choudhary_Resume.pdf"
+                  className="inline-flex items-center justify-center px-4 py-2 rounded-full bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 font-medium text-sm w-fit hover:opacity-90 transition-opacity"
+                >
+                  Download Resume (PDF) ↓
+                </a>
+              </div>
+              <div className="divide-y divide-zinc-200 dark:divide-zinc-800 border-y border-zinc-200 dark:border-zinc-800 text-sm">
+                <div className="py-4 flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <div>
+                    <span className="font-medium text-zinc-900 dark:text-zinc-100">Senior Software Engineer</span>{" "}
+                    <span className="text-zinc-500">— Xoriant (Client: Zendesk)</span>
+                    <p className="text-zinc-600 dark:text-zinc-400 mt-1">
+                      Enterprise ticketing workflows and internal data migration tooling across cross-functional Agile teams.
+                    </p>
+                  </div>
+                  <span className="font-mono text-xs text-zinc-400 shrink-0">04/2025 – 02/2026</span>
+                </div>
+                <div className="py-4 flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <div>
+                    <span className="font-medium text-zinc-900 dark:text-zinc-100">Application Developer</span>{" "}
+                    <span className="text-zinc-500">— Evoilve</span>
+                    <p className="text-zinc-600 dark:text-zinc-400 mt-1">
+                      Lead Maintainer for Well Integrity platform (Vue.js, Laravel); recognized for AWS cost optimization and Private VPC network security.
+                    </p>
+                  </div>
+                  <span className="font-mono text-xs text-zinc-400 shrink-0">02/2021 – 03/2025</span>
+                </div>
+                <div className="py-4 flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <div>
+                    <span className="font-medium text-zinc-900 dark:text-zinc-100">Full Stack &amp; Web Developer</span>{" "}
+                    <span className="text-zinc-500">— Conexstra, HyperDestech &amp; LightYearMagic</span>
+                    <p className="text-zinc-600 dark:text-zinc-400 mt-1">
+                      Built real-time Driver Monitoring telemetry services, cut SQL/NoSQL query load times by 20%, and mentored junior UI developers.
+                    </p>
+                  </div>
+                  <span className="font-mono text-xs text-zinc-400 shrink-0">02/2019 – 01/2021</span>
+                </div>
+              </div>
+            </section>
+          </Reveal>
+
+          <Reveal delay={0}>
             <section className="rounded-2xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 p-8 md:p-10 flex flex-col md:flex-row justify-between gap-6">
               <div>
                 <h3 className="text-xl font-medium">Let&apos;s connect</h3>
@@ -160,12 +221,19 @@ export default function AboutPage() {
                   just a good tech discussion.
                 </p>
               </div>
-              <div className="flex gap-3 h-fit">
+              <div className="flex flex-wrap gap-3 h-fit">
+                <a
+                  href="/Prakash_Singh_Choudhary_Resume.pdf"
+                  download="Prakash_Singh_Choudhary_Resume.pdf"
+                  className="px-4 py-2 rounded-full bg-white text-black dark:bg-black dark:text-white font-medium text-sm"
+                >
+                  Download Resume ↓
+                </a>
                 <a
                   href="https://github.com/PrakashSinghChoudhary"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2 rounded-full bg-white text-black dark:bg-black dark:text-white font-medium text-sm"
+                  className="px-4 py-2 rounded-full border border-zinc-700 dark:border-zinc-300 font-medium text-sm"
                 >
                   GitHub
                 </a>
