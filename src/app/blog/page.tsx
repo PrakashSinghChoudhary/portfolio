@@ -331,13 +331,25 @@ const POSTS: Post[] = [
     read: "10 MIN",
     href: "/blog/data-structures-and-algorithms/linked-list",
   },
+  {
+    id: "27",
+    date: "DEC 10, 2026",
+    isoDate: "2026-12-10",
+    tag: "SYSTEM DESIGN",
+    topicGroup: "System Design",
+    title: "Database Indexing in System Design",
+    excerpt:
+      "How B-Tree indexes turn slow full-table scans into sub-millisecond lookups—covering clustered vs. secondary indexes, composite leftmost prefix rules, and write trade-offs.",
+    read: "09 MIN",
+    href: "/blog/system-design/database/database-indexing",
+  },
 ];
 
 const TOPICS = [
-  { name: "All", count: 26 },
+  { name: "All", count: 27 },
   { name: "Creational Patterns", count: 2 },
   { name: "Structural Patterns", count: 1 },
-  { name: "System Design", count: 2 },
+  { name: "System Design", count: 3 },
   { name: "Distributed Systems", count: 1 },
   { name: "React", count: 1 },
   { name: "Spring Boot", count: 2 },
