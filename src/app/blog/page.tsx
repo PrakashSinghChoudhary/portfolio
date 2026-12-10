@@ -319,10 +319,22 @@ const POSTS: Post[] = [
     read: "04 MIN",
     href: "/blog/data-structures-and-algorithms/different-terms-for-inputs",
   },
+  {
+    id: "26",
+    date: "DEC 09, 2026",
+    isoDate: "2026-12-09",
+    tag: "DSA",
+    topicGroup: "Data Structures & Algorithms",
+    title: "LinkedList in Java: Structure, Operations & Full Class",
+    excerpt:
+      "Build a complete Singly LinkedList from scratch in Java with append, prepend, removeFirst, removeLast, get, set, insert, remove, and in-place reverse.",
+    read: "10 MIN",
+    href: "/blog/data-structures-and-algorithms/linked-list",
+  },
 ];
 
 const TOPICS = [
-  { name: "All", count: 25 },
+  { name: "All", count: 26 },
   { name: "Creational Patterns", count: 2 },
   { name: "Structural Patterns", count: 1 },
   { name: "System Design", count: 2 },
@@ -330,7 +342,7 @@ const TOPICS = [
   { name: "React", count: 1 },
   { name: "Spring Boot", count: 2 },
   { name: "Java", count: 8 },
-  { name: "Data Structures & Algorithms", count: 8 },
+  { name: "Data Structures & Algorithms", count: 9 },
 ];
 
 const SINGLETON_HERO_CODE = `public class DatabaseConnectionPool {

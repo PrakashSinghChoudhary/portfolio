@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#f5f5f5"/>
+  <rect x="24" y="24" width="1232" height="672" rx="16" fill="#fafafa" stroke="#e2e2e2" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="640" y="96" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="44" font-weight="700" fill="#111111" letter-spacing="-1">LinkedList Operations &amp; Time Complexity</text>
+  <text x="640" y="136" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="21" fill="#555555">Where LinkedList beats Array (head edits) vs. where Array wins (random access).</text>
+
+  <!-- Table Card -->
+  <rect x="96" y="182" width="1088" height="444" rx="12" fill="#ffffff" stroke="#dcdcdc" stroke-width="1.5"/>
+
+  <!-- Header Row -->
+  <rect x="96" y="182" width="1088" height="54" rx="12" fill="#111111"/>
+  <text x="144" y="216" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#ffffff">OPERATION</text>
+  <text x="480" y="216" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#34d399">LINKED LIST</text>
+  <text x="700" y="216" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#9ca3af">ARRAY / ARRAYLIST</text>
+  <text x="950" y="216" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#ffffff">WHY?</text>
+
+  <!-- Row 1: prepend -->
+  <text x="144" y="278" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#111111">prepend(val)</text>
+  <text x="480" y="278" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#059669">O(1)</text>
+  <text x="700" y="278" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#dc2626">O(n)</text>
+  <text x="950" y="278" font-family="Inter, sans-serif" font-size="16" fill="#444444">Point newNode → head</text>
+  <line x1="120" y1="302" x2="1160" y2="302" stroke="#f0f0f0"/>
+
+  <!-- Row 2: removeFirst -->
+  <text x="144" y="344" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#111111">removeFirst()</text>
+  <text x="480" y="344" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#059669">O(1)</text>
+  <text x="700" y="344" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#dc2626">O(n)</text>
+  <text x="950" y="344" font-family="Inter, sans-serif" font-size="16" fill="#444444">Move head = head.next</text>
+  <line x1="120" y1="368" x2="1160" y2="368" stroke="#f0f0f0"/>
+
+  <!-- Row 3: append -->
+  <text x="144" y="410" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#111111">append(val)</text>
+  <text x="480" y="410" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#059669">O(1)</text>
+  <text x="700" y="410" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#059669">O(1)*</text>
+  <text x="950" y="410" font-family="Inter, sans-serif" font-size="16" fill="#444444">Attach to tail directly</text>
+  <line x1="120" y1="434" x2="1160" y2="434" stroke="#f0f0f0"/>
+
+  <!-- Row 4: removeLast -->
+  <text x="144" y="476" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#111111">removeLast()</text>
+  <text x="480" y="476" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#d97706">O(n)</text>
+  <text x="700" y="476" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#059669">O(1)</text>
+  <text x="950" y="476" font-family="Inter, sans-serif" font-size="16" fill="#444444">Must walk to node before tail</text>
+  <line x1="120" y1="500" x2="1160" y2="500" stroke="#f0f0f0"/>
+
+  <!-- Row 5: get / set -->
+  <text x="144" y="542" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#111111">get(i) / set(i)</text>
+  <text x="480" y="542" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#d97706">O(n)</text>
+  <text x="700" y="542" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#059669">O(1)</text>
+  <text x="950" y="542" font-family="Inter, sans-serif" font-size="16" fill="#444444">Walk from head step by step</text>
+  <line x1="120" y1="566" x2="1160" y2="566" stroke="#f0f0f0"/>
+
+  <!-- Row 6: reverse -->
+  <text x="144" y="604" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#111111">insert / remove / reverse</text>
+  <text x="480" y="604" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#d97706">O(n)</text>
+  <text x="700" y="604" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#d97706">O(n)</text>
+  <text x="950" y="604" font-family="Inter, sans-serif" font-size="16" fill="#444444">Traverse or rewire pointers</text>
+</svg>
