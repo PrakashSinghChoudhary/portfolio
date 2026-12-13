@@ -107,6 +107,16 @@ const BIG_O_POSTS: DsaPost[] = [
 const DATA_STRUCTURES_POSTS: DsaPost[] = [
   {
     id: "01",
+    date: "DEC 13, 2026",
+    tag: "LINEAR STRUCTURE",
+    title: "Arrays in Data Structures: Memory, Operations & ArrayList",
+    excerpt:
+      "Understand why arrays power nearly every software system: contiguous memory, O(1) random access, shifting costs on insert/delete, and how Java ArrayList resizes dynamically.",
+    read: "07 MIN",
+    href: "/blog/data-structures-and-algorithms/arrays",
+  },
+  {
+    id: "02",
     date: "DEC 09, 2026",
     tag: "LINEAR STRUCTURE",
     title: "LinkedList in Java: Structure, Operations & Full Class",
@@ -114,6 +124,26 @@ const DATA_STRUCTURES_POSTS: DsaPost[] = [
       "Build a complete Singly LinkedList from scratch in Java with append, prepend, removeFirst, removeLast, get, set, insert, remove, and in-place reverse.",
     read: "10 MIN",
     href: "/blog/data-structures-and-algorithms/linked-list",
+  },
+  {
+    id: "03",
+    date: "DEC 13, 2026",
+    tag: "LIFO STRUCTURE",
+    title: "Stack in Java: LIFO, Implementation & ArrayDeque",
+    excerpt:
+      "Learn how the Stack data structure works under the hood, build a linked Stack from scratch in Java with push, pop, and peek, and use ArrayDeque cleanly.",
+    read: "06 MIN",
+    href: "/blog/data-structures-and-algorithms/stack",
+  },
+  {
+    id: "04",
+    date: "DEC 13, 2026",
+    tag: "FIFO STRUCTURE",
+    title: "Queue in Java: FIFO, Linked Implementation & ArrayDeque",
+    excerpt:
+      "Understand how Queues guarantee First-In, First-Out ordering in O(1) time with first and last pointers, build a Queue from scratch, and use Java's Queue interface.",
+    read: "06 MIN",
+    href: "/blog/data-structures-and-algorithms/queue",
   },
 ];
 

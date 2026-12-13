@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#f5f5f5"/>
+  <rect x="24" y="24" width="1232" height="672" rx="16" fill="#fafafa" stroke="#e2e2e2" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="640" y="92" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="40" font-weight="700" fill="#111111" letter-spacing="-1">Queue Data Structure: FIFO (First In, First Out)</text>
+  <text x="640" y="130" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" fill="#555555">Items join at the back (last) and leave from the front (first), keeping O(1) operations on both ends.</text>
+
+  <!-- Main Queue Diagram Box -->
+  <rect x="76" y="172" width="1128" height="318" rx="14" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="116" y="216" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#059669" letter-spacing="1.2">LINKED QUEUE POINTERS • O(1) ENQUEUE &amp; DEQUEUE</text>
+
+  <!-- Dequeue arrow out left -->
+  <text x="190" y="294" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#dc2626">← dequeue()</text>
+  <text x="190" y="318" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#6b7280">Leaves first</text>
+
+  <!-- Node 10 (first) -->
+  <rect x="294" y="242" width="110" height="34" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="349" y="264" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#065f46">first</text>
+  <line x1="349" y1="276" x2="349" y2="300" stroke="#10b981" stroke-width="2"/>
+
+  <rect x="282" y="304" width="214" height="78" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+  <text x="348" y="352" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="700" fill="#065f46">10</text>
+  <line x1="414" y1="304" x2="414" y2="382" stroke="#a7f3d0" stroke-width="1.5"/>
+  <text x="455" y="349" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#047857">next</text>
+
+  <!-- Arrow 10 -> 20 -->
+  <line x1="496" y1="343" x2="546" y2="343" stroke="#111111" stroke-width="2.5"/>
+  <polygon points="542,336 556,343 542,350" fill="#111111"/>
+
+  <!-- Node 20 -->
+  <rect x="558" y="304" width="214" height="78" rx="8" fill="#f9fafb" stroke="#111111" stroke-width="1.5"/>
+  <text x="624" y="352" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="700" fill="#111111">20</text>
+  <line x1="690" y1="304" x2="690" y2="382" stroke="#d1d5db" stroke-width="1.5"/>
+  <text x="731" y="349" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#4b5563">next</text>
+
+  <!-- Arrow 20 -> 30 -->
+  <line x1="772" y1="343" x2="822" y2="343" stroke="#111111" stroke-width="2.5"/>
+  <polygon points="818,336 832,343 818,350" fill="#111111"/>
+
+  <!-- Node 30 (last) -->
+  <rect x="846" y="242" width="110" height="34" rx="6" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="901" y="264" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1d4ed8">last</text>
+  <line x1="901" y1="276" x2="901" y2="300" stroke="#3b82f6" stroke-width="2"/>
+
+  <rect x="834" y="304" width="214" height="78" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5"/>
+  <text x="900" y="352" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="700" fill="#1e40af">30</text>
+  <line x1="966" y1="304" x2="966" y2="382" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="1007" y="349" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#1d4ed8">null</text>
+
+  <!-- Enqueue arrow in right -->
+  <text x="1126" y="342" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#2563eb">← enqueue(30)</text>
+  <text x="1126" y="366" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#6b7280">Joins back</text>
+
+  <!-- Note bar inside box -->
+  <rect x="116" y="416" width="1048" height="48" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
+  <text x="640" y="446" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" fill="#374151">Wait line rule: remove from 'first' (front) and add to 'last' (back)—neither operation requires shifting elements!</text>
+
+  <!-- Bottom Comparison Cards -->
+  <rect x="76" y="516" width="548" height="136" rx="12" fill="#ffffff" stroke="#dcdcdc" stroke-width="1.5"/>
+  <text x="112" y="558" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#dc2626">NAIVE ARRAY QUEUE TRAP</text>
+  <text x="112" y="592" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#111111">Removing from index 0 costs O(n)</text>
+  <text x="112" y="620" font-family="Inter, sans-serif" font-size="14" fill="#555555">Every waiting item has to shift left by one slot.</text>
+
+  <rect x="656" y="516" width="548" height="136" rx="12" fill="#ffffff" stroke="#dcdcdc" stroke-width="1.5"/>
+  <text x="692" y="558" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#059669">LINKED / ARRAYDEQUE SOLUTION</text>
+  <text x="692" y="592" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#111111">First/last pointers or circular index → O(1)</text>
+  <text x="692" y="620" font-family="Inter, sans-serif" font-size="14" fill="#555555">Just move 'first' or 'last' without touching middle elements.</text>
+</svg>

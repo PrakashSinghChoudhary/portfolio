@@ -379,10 +379,46 @@ const POSTS: Post[] = [
     read: "09 MIN",
     href: "/blog/java/jvm-architecture",
   },
+  {
+    id: "31",
+    date: "DEC 13, 2026",
+    isoDate: "2026-12-13",
+    tag: "DSA",
+    topicGroup: "Data Structures & Algorithms",
+    title: "Arrays in Data Structures: Memory, Operations & ArrayList",
+    excerpt:
+      "Understand why arrays power nearly every software system: contiguous memory, O(1) random access, shifting costs on insert/delete, and how Java ArrayList resizes dynamically.",
+    read: "07 MIN",
+    href: "/blog/data-structures-and-algorithms/arrays",
+  },
+  {
+    id: "32",
+    date: "DEC 13, 2026",
+    isoDate: "2026-12-13",
+    tag: "DSA",
+    topicGroup: "Data Structures & Algorithms",
+    title: "Stack in Java: LIFO, Implementation & ArrayDeque",
+    excerpt:
+      "Learn how the Stack data structure works under the hood, build a linked Stack from scratch in Java with push, pop, and peek, and use ArrayDeque cleanly.",
+    read: "06 MIN",
+    href: "/blog/data-structures-and-algorithms/stack",
+  },
+  {
+    id: "33",
+    date: "DEC 13, 2026",
+    isoDate: "2026-12-13",
+    tag: "DSA",
+    topicGroup: "Data Structures & Algorithms",
+    title: "Queue in Java: FIFO, Linked Implementation & ArrayDeque",
+    excerpt:
+      "Understand how Queues guarantee First-In, First-Out ordering in O(1) time with first and last pointers, build a Queue from scratch, and use Java's Queue interface.",
+    read: "06 MIN",
+    href: "/blog/data-structures-and-algorithms/queue",
+  },
 ];
 
 const TOPICS = [
-  { name: "All", count: 30 },
+  { name: "All", count: 33 },
   { name: "Creational Patterns", count: 2 },
   { name: "Structural Patterns", count: 1 },
   { name: "System Design", count: 3 },
@@ -390,7 +426,7 @@ const TOPICS = [
   { name: "React", count: 1 },
   { name: "Spring Boot", count: 2 },
   { name: "Java", count: 11 },
-  { name: "Data Structures & Algorithms", count: 9 },
+  { name: "Data Structures & Algorithms", count: 12 },
 ];
 
 const SINGLETON_HERO_CODE = `public class DatabaseConnectionPool {
