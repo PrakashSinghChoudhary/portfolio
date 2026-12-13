@@ -343,17 +343,41 @@ const POSTS: Post[] = [
     read: "09 MIN",
     href: "/blog/system-design/database/database-indexing",
   },
+  {
+    id: "28",
+    date: "DEC 13, 2026",
+    isoDate: "2026-12-13",
+    tag: "JAVA",
+    topicGroup: "Java",
+    title: "Variables & Data Types in Java",
+    excerpt:
+      "A beginner-friendly guide to storing data in Java: variables and final constants, all 8 primitive types, primitive vs. reference memory behavior, and safe type casting.",
+    read: "06 MIN",
+    href: "/blog/java/variables-and-data-types",
+  },
+  {
+    id: "29",
+    date: "DEC 13, 2026",
+    isoDate: "2026-12-13",
+    tag: "JAVA",
+    topicGroup: "Java",
+    title: "Introduction to Java: How It Works & Your First Program",
+    excerpt:
+      "A simple starting guide to Java: why companies rely on it, what JDK, JRE, and JVM actually mean, and how to compile and run your first HelloWorld program.",
+    read: "05 MIN",
+    href: "/blog/java/introduction",
+  },
 ];
 
 const TOPICS = [
-  { name: "All", count: 27 },
+  { name: "All", count: 29 },
   { name: "Creational Patterns", count: 2 },
   { name: "Structural Patterns", count: 1 },
   { name: "System Design", count: 3 },
   { name: "Distributed Systems", count: 1 },
   { name: "React", count: 1 },
   { name: "Spring Boot", count: 2 },
-  { name: "Java", count: 8 },
+  { name: "Java", count: 10 },
   { name: "Data Structures & Algorithms", count: 9 },
 ];
 
