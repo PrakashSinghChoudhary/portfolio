@@ -6,6 +6,24 @@ export interface CodeBlockProps {
   className?: string;
 }
 
+function annotateBlockComments(lines: string[]) {
+  let inBlockComment = false;
+  return lines.map((line) => {
+    const trimmed = line.trim();
+    const startsBlock = trimmed.startsWith("/*");
+    const endsBlock = trimmed.endsWith("*/");
+    const insideBlock = inBlockComment;
+
+    if (startsBlock && !endsBlock) {
+      inBlockComment = true;
+    } else if (inBlockComment && (endsBlock || trimmed.includes("*/"))) {
+      inBlockComment = false;
+    }
+
+    return { line, forceBlockComment: insideBlock || (startsBlock && !endsBlock) };
+  });
+}
+
 export default function CodeBlock({
   filename,
   code,
@@ -14,6 +32,7 @@ export default function CodeBlock({
   className = "my-8",
 }: CodeBlockProps) {
   const lines = code.trimEnd().split("\n");
+  const lineEntries = annotateBlockComments(lines);
 
   return (
     <div
@@ -59,7 +78,7 @@ export default function CodeBlock({
         </div>
         <pre className="overflow-x-auto py-4 pl-4 pr-6 font-mono text-[#c8c8c8]">
           <code>
-            {lines.map((line, idx) => {
+            {lineEntries.map(({ line, forceBlockComment }, idx) => {
               const n = idx + 1;
               const isH = highlight?.includes(n);
               return (
@@ -71,7 +90,7 @@ export default function CodeBlock({
                       : ""
                   }
                 >
-                  {renderLine(line)}
+                  {renderLine(line, langLabel, forceBlockComment)}
                 </div>
               );
             })}
@@ -82,30 +101,42 @@ export default function CodeBlock({
   );
 }
 
-const TOKEN_REGEX =
-  /(\/\/[^\n]*|#[^\n]*|--\s[^\n]*|<!--.*?-->)|('(?:\\.|[^'])*'|"(?:\\.|[^"])*"|`(?:\\.|[^`])*`)|(@\w+)|(\b(?:import|export|from|as|package|func|struct|defer|chan|select|go|range|make|nil|len|cap|append|copy|delete|panic|recover|class|interface|type|extends|implements|new|this|super|private|public|protected|static|readonly|constructor|override|abstract|const|let|var|function|return|if|else|switch|case|default|break|continue|try|catch|finally|throw|async|await|typeof|instanceof|keyof|in|http|upstream|server|listen|server_name|location|proxy_pass|proxy_set_header|proxy_http_version|ssl_certificate|ssl_certificate_key|keepalive|weight|max_fails|fail_timeout|backup|sqlc|npm|npx|docker)\b)|(\b(?:string|number|boolean|void|any|unknown|never|null|undefined|int|int8|int16|int32|int64|uint|uint8|uint16|uint32|uint64|uintptr|float32|float64|bool|byte|rune|error|Promise|Record|Array|Map|Set|Date|Object|Function|generate|init|build|run|test)\b)|(\b(?:true|false)\b|\b\d+(?:\.\d+)?\b)|(\b[A-Z][a-zA-Z0-9_]*\b)|(\b[a-zA-Z_$][a-zA-Z0-9_$]*(?=\s*\())|(\b[a-zA-Z_$][a-zA-Z0-9_$]*\b)|([{}()\[\];,.:?])|([=<>!&|+*\/%-]+)|(\s+)|([^\s]+)/g;
+const JAVA_TOKEN_REGEX =
+  /(\/\/[^\n]*|\/\*.*?\*\/)|('(?:\\.|[^'])*'|"(?:\\.|[^"])*")|(@\w+)|(\b(?:abstract|assert|break|case|catch|class|const|continue|default|do|else|enum|extends|final|finally|for|goto|if|implements|import|instanceof|interface|native|new|package|permits|private|protected|public|record|return|sealed|static|strictfp|super|switch|synchronized|this|throw|throws|transient|try|var|volatile|while|yield)\b)|(\b(?:boolean|byte|char|double|float|int|long|short|void)\b)|(\b(?:true|false|null)\b|\b(?:0[xXbB][0-9a-fA-F_]+[lL]?|\d[\d_]*(?:\.[\d_]+)?(?:[eE][+-]?[\d_]+)?[fFdDlL]?)\b)|(\b[A-Z][a-zA-Z0-9_]*\b)|(\b[a-zA-Z_$][a-zA-Z0-9_$]*(?=\s*\())|(\b[a-zA-Z_$][a-zA-Z0-9_$]*\b)|([{}()\[\];,.:?])|([=<>!&|+*\/%~^-]+)|(\s+)|([^\s]+)/g;
 
-function renderLine(line: string) {
+const TOKEN_REGEX =
+  /(\/\/[^\n]*|\/\*.*?\*\/|#[^\n]*|--\s[^\n]*|<!--.*?-->)|('(?:\\.|[^'])*'|"(?:\\.|[^"])*"|`(?:\\.|[^`])*`)|(@\w+)|(\b(?:import|export|from|as|package|func|struct|defer|chan|select|go|range|make|nil|len|cap|append|copy|delete|panic|recover|class|interface|type|extends|implements|new|this|super|private|public|protected|static|readonly|constructor|override|abstract|final|enum|record|sealed|permits|volatile|synchronized|transient|throws|for|while|do|const|let|var|function|return|if|else|switch|case|default|break|continue|try|catch|finally|throw|async|await|typeof|instanceof|keyof|in|http|upstream|server|listen|server_name|location|proxy_pass|proxy_set_header|proxy_http_version|ssl_certificate|ssl_certificate_key|keepalive|weight|max_fails|fail_timeout|backup|sqlc|npm|npx|docker)\b)|(\b(?:string|number|boolean|void|any|unknown|never|null|undefined|int|short|long|float|double|char|int8|int16|int32|int64|uint|uint8|uint16|uint32|uint64|uintptr|float32|float64|bool|byte|rune|error|Promise|Record|Array|Map|Set|Date|Object|Function|generate|init|build|run|test)\b)|(\b(?:true|false)\b|\b(?:0[xXbB][0-9a-fA-F_]+[lL]?|\d[\d_]*(?:\.[\d_]+)?(?:[eE][+-]?[\d_]+)?[fFdDlL]?)\b)|(\b[A-Z][a-zA-Z0-9_]*\b)|(\b[a-zA-Z_$][a-zA-Z0-9_$]*(?=\s*\())|(\b[a-zA-Z_$][a-zA-Z0-9_$]*\b)|([{}()\[\];,.:?])|([=<>!&|+*\/%-]+)|(\s+)|([^\s]+)/g;
+
+function renderLine(
+  line: string,
+  langLabel?: string,
+  forceBlockComment = false,
+) {
   if (line.length === 0) {
     return <span>{"\u00A0"}</span>;
   }
 
+  if (forceBlockComment) {
+    return <span className="text-[#6e7681] italic">{line}</span>;
+  }
+
+  const isJava = langLabel?.trim().toLowerCase() === "java";
   const trimmed = line.trim();
   if (
     trimmed.startsWith("//") ||
-    trimmed.startsWith("#") ||
-    trimmed.startsWith("--") ||
+    (!isJava && (trimmed.startsWith("#") || trimmed.startsWith("--"))) ||
     (trimmed.startsWith("<!--") && trimmed.endsWith("-->"))
   ) {
     return <span className="text-[#6e7681] italic">{line}</span>;
   }
 
-  TOKEN_REGEX.lastIndex = 0;
+  const regex = isJava ? JAVA_TOKEN_REGEX : TOKEN_REGEX;
+  regex.lastIndex = 0;
   let match: RegExpExecArray | null;
   const elements: React.ReactNode[] = [];
   let key = 0;
 
-  while ((match = TOKEN_REGEX.exec(line)) !== null) {
+  while ((match = regex.exec(line)) !== null) {
     const [
       full,
       comment,
