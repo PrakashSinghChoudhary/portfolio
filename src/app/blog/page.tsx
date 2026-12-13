@@ -367,17 +367,29 @@ const POSTS: Post[] = [
     read: "05 MIN",
     href: "/blog/java/introduction",
   },
+  {
+    id: "30",
+    date: "DEC 13, 2026",
+    isoDate: "2026-12-13",
+    tag: "JAVA",
+    topicGroup: "Java",
+    title: "JVM Architecture & How It Works",
+    excerpt:
+      "A clear, complete guide to the Java Virtual Machine: how ClassLoaders load and verify bytecode, how Heap, Metaspace, and Stack memory work, and how the JIT compiler and GC execute code.",
+    read: "09 MIN",
+    href: "/blog/java/jvm-architecture",
+  },
 ];
 
 const TOPICS = [
-  { name: "All", count: 29 },
+  { name: "All", count: 30 },
   { name: "Creational Patterns", count: 2 },
   { name: "Structural Patterns", count: 1 },
   { name: "System Design", count: 3 },
   { name: "Distributed Systems", count: 1 },
   { name: "React", count: 1 },
   { name: "Spring Boot", count: 2 },
-  { name: "Java", count: 10 },
+  { name: "Java", count: 11 },
   { name: "Data Structures & Algorithms", count: 9 },
 ];
 

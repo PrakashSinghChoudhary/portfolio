@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#f5f5f5"/>
+  <rect x="24" y="24" width="1232" height="672" rx="16" fill="#fafafa" stroke="#e2e2e2" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="640" y="88" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="40" font-weight="700" fill="#111111" letter-spacing="-1">JVM Architecture Overview</text>
+  <text x="640" y="124" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" fill="#555555">Three core subsystems work together to load bytecode, manage memory, and execute machine code.</text>
+
+  <!-- Input Bytecode Pill -->
+  <rect x="490" y="152" width="300" height="44" rx="22" fill="#111111"/>
+  <text x="640" y="179" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#ffffff">.class Bytecode Files</text>
+  <line x1="640" y1="196" x2="640" y2="232" stroke="#111111" stroke-width="2.5"/>
+  <polygon points="633,226 640,240 647,226" fill="#111111"/>
+
+  <!-- Outer JVM Frame -->
+  <rect x="74" y="242" width="1132" height="332" rx="14" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="102" y="274" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#111111" letter-spacing="1.2">JAVA VIRTUAL MACHINE (JVM)</text>
+
+  <!-- 1. ClassLoader Subsystem -->
+  <rect x="102" y="296" width="290" height="250" rx="10" fill="#f9fafb" stroke="#dcdcdc" stroke-width="1.5"/>
+  <text x="122" y="328" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#2563eb">1. CLASSLOADER SUBSYSTEM</text>
+  <rect x="122" y="346" width="250" height="50" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="247" y="376" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#1e40af">Loading (Boot / Plat / App)</text>
+  <rect x="122" y="408" width="250" height="50" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="247" y="438" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#1e40af">Linking (Verify / Prep / Resolve)</text>
+  <rect x="122" y="470" width="250" height="50" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="247" y="500" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#1e40af">Initialization (Static Blocks)</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="392" y1="421" x2="438" y2="421" stroke="#111111" stroke-width="2"/>
+  <polygon points="434,415 446,421 434,427" fill="#111111"/>
+
+  <!-- 2. Runtime Data Areas -->
+  <rect x="448" y="296" width="380" height="250" rx="10" fill="#f9fafb" stroke="#dcdcdc" stroke-width="1.5"/>
+  <text x="468" y="328" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#059669">2. RUNTIME DATA AREAS (MEMORY)</text>
+
+  <!-- Shared -->
+  <rect x="468" y="346" width="164" height="82" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="550" y="382" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#065f46">Metaspace</text>
+  <text x="550" y="406" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#047857">Class Info • Shared</text>
+
+  <rect x="644" y="346" width="164" height="82" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="726" y="382" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#065f46">Heap</text>
+  <text x="726" y="406" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#047857">Objects • Shared</text>
+
+  <!-- Per Thread -->
+  <rect x="468" y="444" width="106" height="80" rx="8" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="521" y="479" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#111111">JVM Stack</text>
+  <text x="521" y="502" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#6b7280">Per Thread</text>
+
+  <rect x="585" y="444" width="106" height="80" rx="8" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="638" y="479" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#111111">PC Register</text>
+  <text x="638" y="502" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#6b7280">Per Thread</text>
+
+  <rect x="702" y="444" width="106" height="80" rx="8" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="755" y="479" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#111111">Native Stack</text>
+  <text x="755" y="502" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#6b7280">Per Thread</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="828" y1="421" x2="874" y2="421" stroke="#111111" stroke-width="2"/>
+  <polygon points="870,415 882,421 870,427" fill="#111111"/>
+
+  <!-- 3. Execution Engine -->
+  <rect x="884" y="296" width="294" height="250" rx="10" fill="#f9fafb" stroke="#dcdcdc" stroke-width="1.5"/>
+  <text x="904" y="328" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#d97706">3. EXECUTION ENGINE</text>
+  <rect x="904" y="346" width="254" height="50" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="1031" y="376" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#92400e">Interpreter (Line by Line)</text>
+  <rect x="904" y="408" width="254" height="50" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="1031" y="438" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#92400e">JIT Compiler (Hot Machine Code)</text>
+  <rect x="904" y="470" width="254" height="50" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="1031" y="500" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#92400e">Garbage Collector (GC)</text>
+
+  <!-- Bottom JNI + OS -->
+  <line x1="1031" y1="574" x2="1031" y2="604" stroke="#111111" stroke-width="2"/>
+  <polygon points="1025,598 1031,610 1037,598" fill="#111111"/>
+
+  <rect x="74" y="612" width="1132" height="56" rx="10" fill="#ffffff" stroke="#dcdcdc" stroke-width="1.5"/>
+  <text x="640" y="646" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#111111">Java Native Interface (JNI)  ⇄  Native C/C++ Libraries  ⇄  Operating System &amp; CPU</text>
+</svg>
