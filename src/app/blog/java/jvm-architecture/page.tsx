@@ -343,10 +343,10 @@ export default function JavaJvmArchitecturePage() {
 
           <div className="mt-10 flex items-center justify-between border-t pt-6 border-(--border) text-[12px] font-mono">
             <Link
-              href="/blog/java/variables-and-data-types"
+              href="/blog/java/jdk-jre-jvm"
               className="text-(--text-2) hover:text-(--text) hover:underline underline-offset-4"
             >
-              ← VARIABLES &amp; DATA TYPES
+              ← JDK, JRE &amp; JVM
             </Link>
             <Link
               href="/blog/java"

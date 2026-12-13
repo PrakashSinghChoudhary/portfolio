@@ -415,17 +415,29 @@ const POSTS: Post[] = [
     read: "06 MIN",
     href: "/blog/data-structures-and-algorithms/queue",
   },
+  {
+    id: "34",
+    date: "DEC 13, 2026",
+    isoDate: "2026-12-13",
+    tag: "JAVA",
+    topicGroup: "Java",
+    title: "JDK, JRE & JVM: How Java Really Runs Your Code",
+    excerpt:
+      "See how the JDK, JRE, and JVM fit together, what javac compiles Hello.java into (0xCAFEBABE bytecode!), and why the JIT compiler makes Java faster as it runs.",
+    read: "05 MIN",
+    href: "/blog/java/jdk-jre-jvm",
+  },
 ];
 
 const TOPICS = [
-  { name: "All", count: 33 },
+  { name: "All", count: 34 },
   { name: "Creational Patterns", count: 2 },
   { name: "Structural Patterns", count: 1 },
   { name: "System Design", count: 3 },
   { name: "Distributed Systems", count: 1 },
   { name: "React", count: 1 },
   { name: "Spring Boot", count: 2 },
-  { name: "Java", count: 11 },
+  { name: "Java", count: 12 },
   { name: "Data Structures & Algorithms", count: 12 },
 ];
 

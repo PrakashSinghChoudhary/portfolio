@@ -36,6 +36,16 @@ const JAVA_POSTS: JavaPost[] = [
   {
     id: "03",
     date: "DEC 13, 2026",
+    tag: "CORE RUNTIME",
+    title: "JDK, JRE & JVM: How Java Really Runs Your Code",
+    excerpt:
+      "See how the JDK, JRE, and JVM fit together, what javac compiles Hello.java into (0xCAFEBABE bytecode!), and why the JIT compiler makes Java faster as it runs.",
+    read: "05 MIN",
+    href: "/blog/java/jdk-jre-jvm",
+  },
+  {
+    id: "04",
+    date: "DEC 13, 2026",
     tag: "INTERNALS",
     title: "JVM Architecture & How It Works",
     excerpt:
@@ -44,7 +54,7 @@ const JAVA_POSTS: JavaPost[] = [
     href: "/blog/java/jvm-architecture",
   },
   {
-    id: "04",
+    id: "05",
     date: "DEC 04, 2026",
     tag: "OOP BASICS",
     title: "Classes in Java: Blueprints for Your Code",
@@ -54,7 +64,7 @@ const JAVA_POSTS: JavaPost[] = [
     href: "/blog/java/classes",
   },
   {
-    id: "05",
+    id: "06",
     date: "DEC 04, 2026",
     tag: "OOP BASICS",
     title: "Objects in Java: Bringing Classes to Life",
@@ -64,7 +74,7 @@ const JAVA_POSTS: JavaPost[] = [
     href: "/blog/java/objects",
   },
   {
-    id: "06",
+    id: "07",
     date: "DEC 04, 2026",
     tag: "OOP OVERVIEW",
     title: "The Four Pillars of OOP in Java (Made Simple)",
@@ -74,7 +84,7 @@ const JAVA_POSTS: JavaPost[] = [
     href: "/blog/java/oop-four-pillars",
   },
   {
-    id: "07",
+    id: "08",
     date: "DEC 05, 2026",
     tag: "OOP PILLAR 01",
     title: "Encapsulation",
@@ -84,7 +94,7 @@ const JAVA_POSTS: JavaPost[] = [
     href: "/blog/java/encapsulation",
   },
   {
-    id: "08",
+    id: "09",
     date: "DEC 04, 2026",
     tag: "OOP PILLAR 02",
     title: "Abstraction",
@@ -94,7 +104,7 @@ const JAVA_POSTS: JavaPost[] = [
     href: "/blog/java/abstraction",
   },
   {
-    id: "09",
+    id: "10",
     date: "DEC 04, 2026",
     tag: "OOP PILLAR 03",
     title: "Inheritance in Java: Reusing & Extending Behavior",
@@ -104,7 +114,7 @@ const JAVA_POSTS: JavaPost[] = [
     href: "/blog/java/inheritance",
   },
   {
-    id: "10",
+    id: "11",
     date: "DEC 04, 2026",
     tag: "OOP PILLAR 04",
     title: "Polymorphism in Java: Compile-Time vs. Runtime",
@@ -114,7 +124,7 @@ const JAVA_POSTS: JavaPost[] = [
     href: "/blog/java/polymorphism",
   },
   {
-    id: "11",
+    id: "12",
     date: "DEC 06, 2026",
     tag: "LANGUAGE FEATURE",
     title: "Interfaces in Java: Contracts, Default Methods & Lambdas",

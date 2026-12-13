@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#f5f5f5"/>
+  <rect x="24" y="24" width="1232" height="672" rx="16" fill="#fafafa" stroke="#e2e2e2" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="640" y="92" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="40" font-weight="700" fill="#111111" letter-spacing="-1">JDK vs. JRE vs. JVM: Nested Layers</text>
+  <text x="640" y="130" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" fill="#555555">Each layer wraps the one inside it—install the JDK to write and compile, JRE to run, JVM to execute.</text>
+
+  <!-- Left Card: Concentric Hierarchy -->
+  <rect x="76" y="168" width="590" height="484" rx="12" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="112" y="210" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#111111" letter-spacing="1.2">THE NESTED TOOLKIT</text>
+
+  <!-- JDK Box -->
+  <rect x="112" y="230" width="518" height="392" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="136" y="264" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#1d4ed8">JDK (Java Development Kit)</text>
+  <text x="136" y="290" font-family="Inter, sans-serif" font-size="14" fill="#1e40af">+ Dev Tools: javac compiler, jdb debugger, jar</text>
+
+  <!-- JRE Box -->
+  <rect x="140" y="314" width="462" height="284" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="164" y="348" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#047857">JRE (Java Runtime Environment)</text>
+  <text x="164" y="374" font-family="Inter, sans-serif" font-size="14" fill="#065f46">+ Standard Libraries: String, List, java.io, java.net</text>
+
+  <!-- JVM Box -->
+  <rect x="168" y="398" width="406" height="176" rx="10" fill="#111111"/>
+  <text x="192" y="434" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#ffffff">JVM (Java Virtual Machine)</text>
+  <text x="192" y="462" font-family="Inter, sans-serif" font-size="14" fill="#d1d5db">Runs your .class bytecode on the CPU:</text>
+  <rect x="192" y="480" width="170" height="34" rx="6" fill="#262626"/>
+  <text x="277" y="502" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#ffffff">ClassLoader</text>
+  <rect x="380" y="480" width="170" height="34" rx="6" fill="#262626"/>
+  <text x="465" y="502" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#ffffff">Bytecode Verifier</text>
+  <rect x="192" y="524" width="170" height="34" rx="6" fill="#262626"/>
+  <text x="277" y="546" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#ffffff">Interpreter + JIT</text>
+  <rect x="380" y="524" width="170" height="34" rx="6" fill="#262626"/>
+  <text x="465" y="546" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#ffffff">Garbage Collector</text>
+
+  <!-- Right Card: Code to CPU -->
+  <rect x="692" y="168" width="512" height="484" rx="12" fill="#ffffff" stroke="#dcdcdc" stroke-width="1.5"/>
+  <text x="728" y="210" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#059669" letter-spacing="1.2">FROM SOURCE CODE TO CPU</text>
+
+  <rect x="728" y="232" width="440" height="68" rx="8" fill="#fafafa" stroke="#e5e7eb"/>
+  <text x="752" y="262" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#111111">1. Hello.java</text>
+  <text x="752" y="284" font-family="Inter, sans-serif" font-size="14" fill="#555555">Readable Java code written by you</text>
+
+  <line x1="948" y1="300" x2="948" y2="336" stroke="#111111" stroke-width="2"/>
+  <polygon points="942,330 948,342 954,330" fill="#111111"/>
+  <rect x="966" y="306" width="110" height="26" rx="6" fill="#111111"/>
+  <text x="1021" y="324" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#ffffff">javac (JDK)</text>
+
+  <rect x="728" y="344" width="440" height="78" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="752" y="376" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#1d4ed8">2. Hello.class (Bytecode)</text>
+  <text x="752" y="402" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#1e40af">Magic header: 0xCAFEBABE • Runs on any OS</text>
+
+  <line x1="948" y1="422" x2="948" y2="458" stroke="#111111" stroke-width="2"/>
+  <polygon points="942,452 948,464 954,452" fill="#111111"/>
+  <rect x="966" y="428" width="118" height="26" rx="6" fill="#111111"/>
+  <text x="1025" y="446" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#ffffff">java Hello</text>
+
+  <rect x="728" y="466" width="440" height="82" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="752" y="498" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#065f46">3. JVM Loads, Verifies &amp; Interprets</text>
+  <text x="752" y="526" font-family="Inter, sans-serif" font-size="14" fill="#047857">ClassLoader → Verifier → Interpreter executes bytecode</text>
+
+  <rect x="728" y="564" width="440" height="60" rx="8" fill="#111111"/>
+  <text x="948" y="591" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#ffffff">4. JIT Compiles Hot Methods → CPU</text>
+  <text x="948" y="611" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#d1d5db">Java actually gets faster the longer it runs</text>
+</svg>
