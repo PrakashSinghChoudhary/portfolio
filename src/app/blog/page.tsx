@@ -439,10 +439,22 @@ const POSTS: Post[] = [
     read: "06 MIN",
     href: "/blog/data-structures-and-algorithms/invert-binary-tree",
   },
+  {
+    id: "36",
+    date: "DEC 14, 2026",
+    isoDate: "2026-12-14",
+    tag: "DSA • LEETCODE",
+    topicGroup: "Data Structures & Algorithms",
+    title: "Maximum Depth of Binary Tree in Java (Animated)",
+    excerpt:
+      "Watch how DFS bubbles heights up from null leaves to compute 1 + max(left, right) on a 12-node tree—plus iterative level-order BFS with a Queue.",
+    read: "06 MIN",
+    href: "/blog/data-structures-and-algorithms/maximum-depth-of-binary-tree",
+  },
 ];
 
 const TOPICS = [
-  { name: "All", count: 35 },
+  { name: "All", count: 36 },
   { name: "Creational Patterns", count: 2 },
   { name: "Structural Patterns", count: 1 },
   { name: "System Design", count: 3 },
@@ -450,7 +462,7 @@ const TOPICS = [
   { name: "React", count: 1 },
   { name: "Spring Boot", count: 2 },
   { name: "Java", count: 12 },
-  { name: "Data Structures & Algorithms", count: 13 },
+  { name: "Data Structures & Algorithms", count: 14 },
 ];
 
 const SINGLETON_HERO_CODE = `public class DatabaseConnectionPool {

@@ -158,6 +158,16 @@ const LEETCODE_POSTS: DsaPost[] = [
     read: "06 MIN",
     href: "/blog/data-structures-and-algorithms/invert-binary-tree",
   },
+  {
+    id: "02",
+    date: "DEC 14, 2026",
+    tag: "LEETCODE #104 • EASY",
+    title: "Maximum Depth of Binary Tree in Java (Animated)",
+    excerpt:
+      "Watch how DFS bubbles heights up from null leaves to compute 1 + max(left, right) on a 12-node tree—plus iterative level-order BFS with a Queue.",
+    read: "06 MIN",
+    href: "/blog/data-structures-and-algorithms/maximum-depth-of-binary-tree",
+  },
 ];
 
 const SECTIONS: DsaSection[] = [
