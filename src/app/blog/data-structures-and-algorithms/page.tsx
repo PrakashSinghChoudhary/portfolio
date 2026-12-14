@@ -147,6 +147,19 @@ const DATA_STRUCTURES_POSTS: DsaPost[] = [
   },
 ];
 
+const LEETCODE_POSTS: DsaPost[] = [
+  {
+    id: "01",
+    date: "DEC 14, 2026",
+    tag: "LEETCODE #226 • EASY",
+    title: "Invert Binary Tree with Recursion in Java (Animated)",
+    excerpt:
+      "Watch step-by-step how recursive DFS flips a binary tree left-to-right in real time—complete with an interactive node animation, live JVM Call Stack view, and Big O analysis.",
+    read: "06 MIN",
+    href: "/blog/data-structures-and-algorithms/invert-binary-tree",
+  },
+];
+
 const SECTIONS: DsaSection[] = [
   {
     id: "big-o",
@@ -175,8 +188,7 @@ const SECTIONS: DsaSection[] = [
     num: "04",
     title: "LeetCode",
     subtitle: "Pattern-based walkthroughs and step-by-step Java problem solutions.",
-    emptyMessage: "No LeetCode walkthroughs published yet — problem breakdowns coming soon.",
-    posts: [],
+    posts: LEETCODE_POSTS,
   },
 ];
 

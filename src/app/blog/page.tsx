@@ -427,10 +427,22 @@ const POSTS: Post[] = [
     read: "05 MIN",
     href: "/blog/java/jdk-jre-jvm",
   },
+  {
+    id: "35",
+    date: "DEC 14, 2026",
+    isoDate: "2026-12-14",
+    tag: "DSA • LEETCODE",
+    topicGroup: "Data Structures & Algorithms",
+    title: "Invert Binary Tree with Recursion in Java (Animated)",
+    excerpt:
+      "Watch step-by-step how recursive DFS flips a binary tree left-to-right in real time—complete with an interactive node animation, live JVM Call Stack view, and Big O analysis.",
+    read: "06 MIN",
+    href: "/blog/data-structures-and-algorithms/invert-binary-tree",
+  },
 ];
 
 const TOPICS = [
-  { name: "All", count: 34 },
+  { name: "All", count: 35 },
   { name: "Creational Patterns", count: 2 },
   { name: "Structural Patterns", count: 1 },
   { name: "System Design", count: 3 },
@@ -438,7 +450,7 @@ const TOPICS = [
   { name: "React", count: 1 },
   { name: "Spring Boot", count: 2 },
   { name: "Java", count: 12 },
-  { name: "Data Structures & Algorithms", count: 12 },
+  { name: "Data Structures & Algorithms", count: 13 },
 ];
 
 const SINGLETON_HERO_CODE = `public class DatabaseConnectionPool {
