@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#f5f5f5"/>
+  <rect x="24" y="24" width="1232" height="672" rx="16" fill="#fafafa" stroke="#e2e2e2" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="640" y="92" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="40" font-weight="700" fill="#111111" letter-spacing="-1">Binary Search Tree: O(log n) vs. O(n) Skewed</text>
+  <text x="640" y="130" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" fill="#555555">Rule: every value on the left is smaller than the parent; every value on the right is larger.</text>
+
+  <!-- Left Card: Balanced BST -->
+  <rect x="76" y="170" width="548" height="482" rx="12" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="114" y="216" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#059669" letter-spacing="1.2">BALANCED BST • O(log n)</text>
+  <text x="114" y="254" font-family="Inter, sans-serif" font-size="26" font-weight="700" fill="#111111">Finding 27 in 3 Hops</text>
+
+  <!-- Edges -->
+  <line x1="350" y1="312" x2="246" y2="392" stroke="#10b981" stroke-width="3.5"/>
+  <line x1="350" y1="312" x2="454" y2="392" stroke="#d4d4d8" stroke-width="2"/>
+  <line x1="246" y1="392" x2="188" y2="476" stroke="#d4d4d8" stroke-width="2"/>
+  <line x1="246" y1="392" x2="306" y2="476" stroke="#10b981" stroke-width="3.5"/>
+  <line x1="454" y1="392" x2="404" y2="476" stroke="#d4d4d8" stroke-width="2"/>
+  <line x1="454" y1="392" x2="504" y2="476" stroke="#d4d4d8" stroke-width="2"/>
+
+  <!-- Nodes -->
+  <circle cx="350" cy="312" r="24" fill="#111111"/>
+  <text x="350" y="319" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#ffffff">47</text>
+  <text x="236" y="346" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#059669">27 &lt; 47</text>
+
+  <circle cx="246" cy="392" r="22" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+  <text x="246" y="399" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#065f46">21</text>
+  <text x="326" y="438" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#059669">27 &gt; 21</text>
+
+  <circle cx="454" cy="392" r="22" fill="#ffffff" stroke="#d4d4d8" stroke-width="2"/>
+  <text x="454" y="399" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#9ca3af">76</text>
+
+  <circle cx="188" cy="476" r="20" fill="#ffffff" stroke="#d4d4d8" stroke-width="2"/>
+  <text x="188" y="482" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#9ca3af">18</text>
+
+  <circle cx="306" cy="476" r="22" fill="#10b981"/>
+  <text x="306" y="483" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#ffffff">27</text>
+
+  <circle cx="404" cy="476" r="20" fill="#ffffff" stroke="#d4d4d8" stroke-width="2"/>
+  <text x="404" y="482" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#9ca3af">52</text>
+
+  <circle cx="504" cy="476" r="20" fill="#ffffff" stroke="#d4d4d8" stroke-width="2"/>
+  <text x="504" y="482" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#9ca3af">82</text>
+
+  <rect x="114" y="544" width="472" height="76" rx="8" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="350" y="576" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#065f46">Each step cuts the remaining tree roughly in half!</text>
+  <text x="350" y="602" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#047857">Skips 76, 52, 82, 18 without even looking at them.</text>
+
+  <!-- Right Card: Skewed Worst Case -->
+  <rect x="656" y="170" width="548" height="482" rx="12" fill="#ffffff" stroke="#dcdcdc" stroke-width="1.5"/>
+  <text x="694" y="216" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#dc2626" letter-spacing="1.2">SKEWED WORST CASE • O(n)</text>
+  <text x="694" y="254" font-family="Inter, sans-serif" font-size="26" font-weight="700" fill="#111111">Inserting Sorted Order</text>
+
+  <!-- Diagonal Chain -->
+  <line x1="800" y1="306" x2="870" y2="362" stroke="#ef4444" stroke-width="2.5"/>
+  <line x1="870" y1="362" x2="940" y2="418" stroke="#ef4444" stroke-width="2.5"/>
+  <line x1="940" y1="418" x2="1010" y2="474" stroke="#ef4444" stroke-width="2.5"/>
+
+  <circle cx="800" cy="306" r="22" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+  <text x="800" y="313" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#991b1b">18</text>
+
+  <circle cx="870" cy="362" r="22" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+  <text x="870" y="369" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#991b1b">21</text>
+
+  <circle cx="940" cy="418" r="22" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+  <text x="940" y="425" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#991b1b">27</text>
+
+  <circle cx="1010" cy="474" r="22" fill="#dc2626"/>
+  <text x="1010" y="481" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#ffffff">47</text>
+
+  <rect x="694" y="544" width="472" height="76" rx="8" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="930" y="576" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#991b1b">Becomes identical to a Singly LinkedList!</text>
+  <text x="930" y="602" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#b91c1c">Every lookup walks down all n nodes → O(n).</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#f5f5f5"/>
+  <rect x="24" y="24" width="1232" height="672" rx="16" fill="#fafafa" stroke="#e2e2e2" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="640" y="92" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="40" font-weight="700" fill="#111111" letter-spacing="-1">Same Tree: The 3 Cases at Every Node Pair (p, q)</text>
+  <text x="640" y="130" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" fill="#555555">Compare both null checks first, then node values, then recurse left &amp;&amp; right in lockstep.</text>
+
+  <!-- Card 1: Both null -->
+  <rect x="74" y="176" width="356" height="464" rx="12" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+  <text x="104" y="220" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#059669">CASE 1 • BOTH EMPTY</text>
+  <text x="104" y="256" font-family="Inter, sans-serif" font-size="24" font-weight="700" fill="#111111">p == null &amp;&amp; q == null</text>
+
+  <rect x="120" y="314" width="102" height="54" rx="27" fill="#ecfdf5" stroke="#10b981" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="171" y="347" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#065f46">p: null</text>
+
+  <text x="252" y="348" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="20" font-weight="700" fill="#059669">=</text>
+
+  <rect x="282" y="314" width="102" height="54" rx="27" fill="#ecfdf5" stroke="#10b981" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="333" y="347" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#065f46">q: null</text>
+
+  <rect x="104" y="422" width="296" height="100" rx="10" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="252" y="460" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#065f46">return true;</text>
+  <text x="252" y="494" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#047857">Both branches ended at the same spot.</text>
+
+  <!-- Card 2: Mismatch -->
+  <rect x="462" y="176" width="356" height="464" rx="12" fill="#ffffff" stroke="#ef4444" stroke-width="2"/>
+  <text x="492" y="220" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#dc2626">CASE 2 • ANY MISMATCH</text>
+  <text x="492" y="256" font-family="Inter, sans-serif" font-size="24" font-weight="700" fill="#111111">Shape OR Value Differs</text>
+
+  <!-- Shape mismatch -->
+  <circle cx="556" cy="322" r="24" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+  <text x="556" y="329" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#991b1b">8</text>
+  <text x="640" y="329" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#dc2626">≠</text>
+  <rect x="676" y="298" width="90" height="46" rx="23" fill="#fef2f2" stroke="#ef4444" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="721" y="327" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#991b1b">null</text>
+
+  <!-- Value mismatch -->
+  <circle cx="556" cy="396" r="24" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+  <text x="556" y="403" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#991b1b">15</text>
+  <text x="640" y="403" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#dc2626">≠</text>
+  <circle cx="721" cy="396" r="24" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+  <text x="721" y="403" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#991b1b">99</text>
+
+  <rect x="492" y="456" width="296" height="100" rx="10" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="640" y="494" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#991b1b">return false;</text>
+  <text x="640" y="528" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#b91c1c">Short-circuits immediately (&amp;&amp; stops).</text>
+
+  <!-- Card 3: Recurse Left && Right -->
+  <rect x="850" y="176" width="356" height="464" rx="12" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="880" y="220" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#2563eb">CASE 3 • VALUES MATCH</text>
+  <text x="880" y="256" font-family="Inter, sans-serif" font-size="24" font-weight="700" fill="#111111">Recurse Left &amp;&amp; Right</text>
+
+  <circle cx="944" cy="336" r="26" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5"/>
+  <text x="944" y="343" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="17" font-weight="700" fill="#1e40af">10</text>
+  <text x="1028" y="343" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#2563eb">==</text>
+  <circle cx="1112" cy="336" r="26" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5"/>
+  <text x="1112" y="343" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="17" font-weight="700" fill="#1e40af">10</text>
+
+  <rect x="880" y="422" width="296" height="134" rx="10" fill="#111111"/>
+  <text x="1028" y="462" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#ffffff">isSameTree(p.left, q.left)</text>
+  <text x="1028" y="492" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#93c5fd">&amp;&amp;</text>
+  <text x="1028" y="522" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#ffffff">isSameTree(p.right, q.right)</text>
+</svg>

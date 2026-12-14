@@ -145,6 +145,16 @@ const DATA_STRUCTURES_POSTS: DsaPost[] = [
     read: "06 MIN",
     href: "/blog/data-structures-and-algorithms/queue",
   },
+  {
+    id: "05",
+    date: "DEC 14, 2026",
+    tag: "HIERARCHICAL • BST",
+    title: "Trees & Binary Search Trees (BST) in Java",
+    excerpt:
+      "Understand how Tree data structures organize hierarchical data: root, leaves, Binary Search Trees, O(log n) lookup, insert/contains Java code, and BFS vs. DFS traversals.",
+    read: "08 MIN",
+    href: "/blog/data-structures-and-algorithms/tree",
+  },
 ];
 
 const LEETCODE_POSTS: DsaPost[] = [
@@ -167,6 +177,16 @@ const LEETCODE_POSTS: DsaPost[] = [
       "Watch how DFS bubbles heights up from null leaves to compute 1 + max(left, right) on a 12-node tree—plus iterative level-order BFS with a Queue.",
     read: "06 MIN",
     href: "/blog/data-structures-and-algorithms/maximum-depth-of-binary-tree",
+  },
+  {
+    id: "03",
+    date: "DEC 14, 2026",
+    tag: "LEETCODE #100 • EASY",
+    title: "Same Tree in Java: Lockstep Recursion & BFS (Animated)",
+    excerpt:
+      "Watch two tree cursors compare structure and values side by side in lockstep—toggle between a full match (true) and early-exit mismatch short-circuiting (false).",
+    read: "06 MIN",
+    href: "/blog/data-structures-and-algorithms/same-tree",
   },
 ];
 

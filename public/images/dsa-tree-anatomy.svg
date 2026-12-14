@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#f5f5f5"/>
+  <rect x="24" y="24" width="1232" height="672" rx="16" fill="#fafafa" stroke="#e2e2e2" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="640" y="90" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="40" font-weight="700" fill="#111111" letter-spacing="-1">Anatomy of a Binary Tree</text>
+  <text x="640" y="128" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" fill="#555555">Each node points down to at most two children (left and right)—forming nested subtrees.</text>
+
+  <!-- Main Diagram Container -->
+  <rect x="76" y="164" width="1128" height="492" rx="14" fill="#ffffff" stroke="#dcdcdc" stroke-width="1.5"/>
+
+  <!-- Highlight Right Subtree Region -->
+  <rect x="650" y="294" width="440" height="288" rx="14" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="870" y="324" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#4b5563">RIGHT SUBTREE OF 47</text>
+
+  <!-- Edges -->
+  <line x1="640" y1="242" x2="410" y2="372" stroke="#111111" stroke-width="2.5"/>
+  <line x1="640" y1="242" x2="870" y2="372" stroke="#111111" stroke-width="2.5"/>
+  <line x1="410" y1="372" x2="275" y2="510" stroke="#111111" stroke-width="2.5"/>
+  <line x1="410" y1="372" x2="545" y2="510" stroke="#111111" stroke-width="2.5"/>
+  <line x1="870" y1="372" x2="735" y2="510" stroke="#111111" stroke-width="2.5"/>
+  <line x1="870" y1="372" x2="1005" y2="510" stroke="#111111" stroke-width="2.5"/>
+
+  <!-- Root Node 47 -->
+  <circle cx="640" cy="242" r="34" fill="#111111"/>
+  <text x="640" y="250" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="24" font-weight="700" fill="#ffffff">47</text>
+  <rect x="700" y="220" width="136" height="30" rx="6" fill="#111111"/>
+  <text x="768" y="240" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#ffffff">← ROOT NODE</text>
+
+  <!-- Edge Label -->
+  <text x="502" y="294" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#2563eb">Edge (left)</text>
+
+  <!-- Node 21 (Parent / Internal) -->
+  <circle cx="410" cy="372" r="32" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5"/>
+  <text x="410" y="380" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="22" font-weight="700" fill="#1e40af">21</text>
+  <rect x="180" y="356" width="176" height="30" rx="6" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="268" y="376" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#1d4ed8">PARENT OF 18 &amp; 27 →</text>
+
+  <!-- Node 76 (Parent / Internal) -->
+  <circle cx="870" cy="372" r="32" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5"/>
+  <text x="870" y="380" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="22" font-weight="700" fill="#1e40af">76</text>
+
+  <!-- Sibling bracket between 21 and 76 -->
+  <line x1="454" y1="372" x2="826" y2="372" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="576" y="357" width="128" height="28" rx="14" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="640" y="376" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#4b5563">SIBLINGS</text>
+
+  <!-- Leaf Nodes -->
+  <circle cx="275" cy="510" r="30" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+  <text x="275" y="518" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="21" font-weight="700" fill="#065f46">18</text>
+
+  <circle cx="545" cy="510" r="30" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+  <text x="545" y="518" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="21" font-weight="700" fill="#065f46">27</text>
+
+  <circle cx="735" cy="510" r="30" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+  <text x="735" y="518" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="21" font-weight="700" fill="#065f46">52</text>
+
+  <circle cx="1005" cy="510" r="30" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+  <text x="1005" y="518" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="21" font-weight="700" fill="#065f46">82</text>
+
+  <!-- Bottom Leaf Legend -->
+  <text x="640" y="618" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#047857">Green nodes (18, 27, 52, 82) are LEAF NODES — they have no children (left == null &amp;&amp; right == null).</text>
+</svg>

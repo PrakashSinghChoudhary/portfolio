@@ -451,10 +451,34 @@ const POSTS: Post[] = [
     read: "06 MIN",
     href: "/blog/data-structures-and-algorithms/maximum-depth-of-binary-tree",
   },
+  {
+    id: "37",
+    date: "DEC 14, 2026",
+    isoDate: "2026-12-14",
+    tag: "DSA",
+    topicGroup: "Data Structures & Algorithms",
+    title: "Trees & Binary Search Trees (BST) in Java",
+    excerpt:
+      "Understand how Tree data structures organize hierarchical data: root, leaves, Binary Search Trees, O(log n) lookup, insert/contains Java code, and BFS vs. DFS traversals.",
+    read: "08 MIN",
+    href: "/blog/data-structures-and-algorithms/tree",
+  },
+  {
+    id: "38",
+    date: "DEC 14, 2026",
+    isoDate: "2026-12-14",
+    tag: "DSA • LEETCODE",
+    topicGroup: "Data Structures & Algorithms",
+    title: "Same Tree in Java: Lockstep Recursion & BFS (Animated)",
+    excerpt:
+      "Watch two tree cursors compare structure and values side by side in lockstep—toggle between a full match (true) and early-exit mismatch short-circuiting (false).",
+    read: "06 MIN",
+    href: "/blog/data-structures-and-algorithms/same-tree",
+  },
 ];
 
 const TOPICS = [
-  { name: "All", count: 36 },
+  { name: "All", count: 38 },
   { name: "Creational Patterns", count: 2 },
   { name: "Structural Patterns", count: 1 },
   { name: "System Design", count: 3 },
@@ -462,7 +486,7 @@ const TOPICS = [
   { name: "React", count: 1 },
   { name: "Spring Boot", count: 2 },
   { name: "Java", count: 12 },
-  { name: "Data Structures & Algorithms", count: 14 },
+  { name: "Data Structures & Algorithms", count: 16 },
 ];
 
 const SINGLETON_HERO_CODE = `public class DatabaseConnectionPool {
