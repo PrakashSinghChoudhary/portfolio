@@ -155,6 +155,16 @@ const DATA_STRUCTURES_POSTS: DsaPost[] = [
     read: "08 MIN",
     href: "/blog/data-structures-and-algorithms/tree",
   },
+  {
+    id: "06",
+    date: "DEC 29, 2026",
+    tag: "PREFIX TREE",
+    title: "Trie (Prefix Tree) in Java: Visual Guide & Full Implementation",
+    excerpt:
+      "Build a complete Trie from scratch in Java (insert, search, startsWith, autocomplete, delete) with interactive animations, a live playground, and memory diagrams.",
+    read: "09 MIN",
+    href: "/blog/data-structures-and-algorithms/trie",
+  },
 ];
 
 const LEETCODE_POSTS: DsaPost[] = [
@@ -187,6 +197,26 @@ const LEETCODE_POSTS: DsaPost[] = [
       "Watch two tree cursors compare structure and values side by side in lockstep—toggle between a full match (true) and early-exit mismatch short-circuiting (false).",
     read: "06 MIN",
     href: "/blog/data-structures-and-algorithms/same-tree",
+  },
+  {
+    id: "04",
+    date: "DEC 29, 2026",
+    tag: "LEETCODE #208 • MEDIUM",
+    title: "Implement Trie (Prefix Tree) in Java (Animated)",
+    excerpt:
+      "Step through LeetCode #208's official 'apple' / 'app' test sequence with an interactive animation, clean shared findNode() helper, and O(L) analysis.",
+    read: "06 MIN",
+    href: "/blog/data-structures-and-algorithms/implement-trie-prefix-tree",
+  },
+  {
+    id: "05",
+    date: "DEC 29, 2026",
+    tag: "LEETCODE #211 • MEDIUM",
+    title: "Design Add & Search Words Data Structure in Java (Animated)",
+    excerpt:
+      "Solve LeetCode #211 by combining a Trie with backtracking DFS for '.' wildcards—featuring an animated backtracking trace and full WordDictionary.java solution.",
+    read: "06 MIN",
+    href: "/blog/data-structures-and-algorithms/design-add-and-search-words-data-structure",
   },
 ];
 

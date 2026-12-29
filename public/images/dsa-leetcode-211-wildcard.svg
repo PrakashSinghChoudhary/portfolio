@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#f5f5f5"/>
+  <rect x="24" y="24" width="1232" height="672" rx="16" fill="#fafafa" stroke="#e2e2e2" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="640" y="92" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="40" font-weight="700" fill="#111111" letter-spacing="-1">LeetCode #211: Exact Step vs. Wildcard '.' Branching</text>
+  <text x="640" y="130" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" fill="#555555">Normal characters follow one slot; '.' uses DFS to try every existing child and backtrack on dead ends.</text>
+
+  <!-- Left Card: Normal Letter -->
+  <rect x="76" y="170" width="548" height="482" rx="12" fill="#ffffff" stroke="#dcdcdc" stroke-width="1.5"/>
+  <text x="114" y="216" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#059669" letter-spacing="1.2">CASE 1 • EXACT CHARACTER ('a'..'z')</text>
+  <text x="114" y="254" font-family="Inter, sans-serif" font-size="26" font-weight="700" fill="#111111">Single Deterministic Jump</text>
+
+  <line x1="176" y1="362" x2="296" y2="362" stroke="#10b981" stroke-width="3"/>
+  <line x1="296" y1="362" x2="416" y2="362" stroke="#10b981" stroke-width="3"/>
+  <line x1="416" y1="362" x2="536" y2="362" stroke="#10b981" stroke-width="3"/>
+
+  <circle cx="176" cy="362" r="22" fill="#111111"/>
+  <text x="176" y="367" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#ffffff">root</text>
+
+  <circle cx="296" cy="362" r="22" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+  <text x="296" y="368" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#065f46">b</text>
+
+  <circle cx="416" cy="362" r="22" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+  <text x="416" y="368" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#065f46">a</text>
+
+  <circle cx="536" cy="362" r="26" fill="none" stroke="#10b981" stroke-width="2"/>
+  <circle cx="536" cy="362" r="20" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+  <text x="536" y="368" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#065f46">d</text>
+
+  <rect x="114" y="470" width="472" height="136" rx="10" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="136" y="508" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#065f46">TrieNode next = node.children[ch - 'a'];</text>
+  <text x="136" y="542" font-family="Inter, sans-serif" font-size="15" fill="#047857">Zero branching needed: check 1 array slot directly.</text>
+  <text x="136" y="574" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#065f46">Time for exact word search("bad"): O(L)</text>
+
+  <!-- Right Card: Wildcard '.' -->
+  <rect x="656" y="170" width="548" height="482" rx="12" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="694" y="216" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#2563eb" letter-spacing="1.2">CASE 2 • WILDCARD '.' (search("b.x"))</text>
+  <text x="694" y="254" font-family="Inter, sans-serif" font-size="26" font-weight="700" fill="#111111">Try Every Non-Null Child &amp; Backtrack</text>
+
+  <!-- Mini tree with backtracking -->
+  <line x1="774" y1="362" x2="874" y2="362" stroke="#2563eb" stroke-width="3"/>
+  <line x1="874" y1="362" x2="994" y2="314" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <line x1="874" y1="362" x2="994" y2="412" stroke="#10b981" stroke-width="3"/>
+  <line x1="994" y1="314" x2="1114" y2="314" stroke="#d4d4d8" stroke-width="2"/>
+  <line x1="994" y1="412" x2="1114" y2="412" stroke="#10b981" stroke-width="3"/>
+
+  <circle cx="774" cy="362" r="20" fill="#111111"/>
+  <text x="774" y="367" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#ffffff">root</text>
+
+  <circle cx="874" cy="362" r="22" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="874" y="368" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="17" font-weight="700" fill="#1e40af">b</text>
+  <text x="874" y="406" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#2563eb">next is '.'</text>
+
+  <circle cx="994" cy="314" r="20" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+  <text x="994" y="320" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#991b1b">a</text>
+
+  <circle cx="1114" cy="314" r="20" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+  <text x="1114" y="320" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#991b1b">d</text>
+  <text x="1156" y="319" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#dc2626">≠ 'x' ✕</text>
+
+  <circle cx="994" cy="412" r="20" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+  <text x="994" y="418" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#065f46">o</text>
+
+  <circle cx="1114" cy="412" r="24" fill="none" stroke="#10b981" stroke-width="2"/>
+  <circle cx="1114" cy="412" r="18" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+  <text x="1114" y="418" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#065f46">x</text>
+  <text x="1158" y="417" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#059669">'x' ✓</text>
+
+  <rect x="694" y="470" width="472" height="136" rx="10" fill="#f9fafb" stroke="#e5e7eb"/>
+  <text x="716" y="508" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#1d4ed8">for (Node child : node.children) {</text>
+  <text x="716" y="534" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#1d4ed8">  if (child != null &amp;&amp; dfs(w, idx+1, child)) return true;</text>
+  <text x="716" y="560" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#1d4ed8">}</text>
+  <text x="716" y="590" font-family="Inter, sans-serif" font-size="13" fill="#4b5563">Branch 'a' fails on 'x', backtracks to 'b', succeeds via 'o'!</text>
+</svg>

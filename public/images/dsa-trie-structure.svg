@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#f5f5f5"/>
+  <rect x="24" y="24" width="1232" height="672" rx="16" fill="#fafafa" stroke="#e2e2e2" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="640" y="88" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="40" font-weight="700" fill="#111111" letter-spacing="-1">Trie (Prefix Tree): Sharing Common Prefixes</text>
+  <text x="640" y="126" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" fill="#555555">Storing "cat", "car", "card", "care", and "dog" — prefixes live once, green rings mark complete words.</text>
+
+  <!-- Main Canvas -->
+  <rect x="76" y="162" width="1128" height="492" rx="14" fill="#ffffff" stroke="#dcdcdc" stroke-width="1.5"/>
+
+  <!-- Shared Prefix Highlight Box -->
+  <rect x="220" y="274" width="380" height="196" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="240" y="302" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#1d4ed8">SHARED PREFIX "ca" FOR 4 WORDS</text>
+
+  <!-- Edges -->
+  <!-- root -> c, root -> d -->
+  <line x1="640" y1="224" x2="410" y2="332" stroke="#2563eb" stroke-width="2.5"/>
+  <line x1="640" y1="224" x2="880" y2="332" stroke="#111111" stroke-width="2.5"/>
+
+  <!-- c -> a -->
+  <line x1="410" y1="332" x2="410" y2="430" stroke="#2563eb" stroke-width="2.5"/>
+
+  <!-- a -> t, a -> r -->
+  <line x1="410" y1="430" x2="270" y2="532" stroke="#111111" stroke-width="2.5"/>
+  <line x1="410" y1="430" x2="540" y2="532" stroke="#111111" stroke-width="2.5"/>
+
+  <!-- r -> d, r -> e -->
+  <line x1="540" y1="532" x2="465" y2="612" stroke="#111111" stroke-width="2.5"/>
+  <line x1="540" y1="532" x2="615" y2="612" stroke="#111111" stroke-width="2.5"/>
+
+  <!-- d -> o -> g -->
+  <line x1="880" y1="332" x2="880" y2="430" stroke="#111111" stroke-width="2.5"/>
+  <line x1="880" y1="430" x2="880" y2="532" stroke="#111111" stroke-width="2.5"/>
+
+  <!-- Root -->
+  <circle cx="640" cy="224" r="28" fill="#111111"/>
+  <text x="640" y="230" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#ffffff">root</text>
+
+  <!-- Node c -->
+  <circle cx="410" cy="332" r="24" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="410" y="339" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="19" font-weight="700" fill="#1e40af">c</text>
+
+  <!-- Node a -->
+  <circle cx="410" cy="430" r="24" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="410" y="437" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="19" font-weight="700" fill="#1e40af">a</text>
+  <text x="454" y="435" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#2563eb">isEnd=false</text>
+
+  <!-- Node t (cat) -->
+  <circle cx="270" cy="532" r="28" fill="none" stroke="#10b981" stroke-width="2"/>
+  <circle cx="270" cy="532" r="22" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+  <text x="270" y="539" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="19" font-weight="700" fill="#065f46">t</text>
+  <text x="270" y="580" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#047857">"cat" ✓</text>
+
+  <!-- Node r (car) -->
+  <circle cx="540" cy="532" r="28" fill="none" stroke="#10b981" stroke-width="2"/>
+  <circle cx="540" cy="532" r="22" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+  <text x="540" y="539" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="19" font-weight="700" fill="#065f46">r</text>
+  <text x="610" y="536" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#047857">"car" ✓</text>
+
+  <!-- Node d (card) -->
+  <circle cx="465" cy="612" r="26" fill="none" stroke="#10b981" stroke-width="2"/>
+  <circle cx="465" cy="612" r="20" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+  <text x="465" y="619" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#065f46">d</text>
+  <text x="394" y="617" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#047857">"card" ✓</text>
+
+  <!-- Node e (care) -->
+  <circle cx="615" cy="612" r="26" fill="none" stroke="#10b981" stroke-width="2"/>
+  <circle cx="615" cy="612" r="20" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+  <text x="615" y="619" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#065f46">e</text>
+  <text x="686" y="617" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#047857">"care" ✓</text>
+
+  <!-- Right branch: dog -->
+  <circle cx="880" cy="332" r="24" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="880" y="339" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="19" font-weight="700" fill="#111111">d</text>
+
+  <circle cx="880" cy="430" r="24" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="880" y="437" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="19" font-weight="700" fill="#111111">o</text>
+
+  <circle cx="880" cy="532" r="28" fill="none" stroke="#10b981" stroke-width="2"/>
+  <circle cx="880" cy="532" r="22" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+  <text x="880" y="539" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="19" font-weight="700" fill="#065f46">g</text>
+  <text x="880" y="580" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#047857">"dog" ✓</text>
+
+  <!-- Legend Box on Right -->
+  <rect x="964" y="210" width="210" height="170" rx="10" fill="#f9fafb" stroke="#e5e7eb"/>
+  <text x="984" y="242" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#111111">LEGEND</text>
+  <circle cx="998" cy="276" r="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <circle cx="998" cy="276" r="14" fill="none" stroke="#10b981" stroke-width="1.5"/>
+  <text x="1022" y="281" font-family="Inter, sans-serif" font-size="13" fill="#065f46">isEndOfWord = true</text>
+  <circle cx="998" cy="316" r="10" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="1022" y="321" font-family="Inter, sans-serif" font-size="13" fill="#374151">Prefix node only</text>
+  <text x="984" y="358" font-family="Inter, sans-serif" font-size="12" fill="#6b7280">search("ca") → false</text>
+</svg>

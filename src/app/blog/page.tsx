@@ -475,10 +475,46 @@ const POSTS: Post[] = [
     read: "06 MIN",
     href: "/blog/data-structures-and-algorithms/same-tree",
   },
+  {
+    id: "39",
+    date: "DEC 29, 2026",
+    isoDate: "2026-12-29",
+    tag: "DSA",
+    topicGroup: "Data Structures & Algorithms",
+    title: "Trie (Prefix Tree) in Java: Visual Guide & Full Implementation",
+    excerpt:
+      "Build a complete Trie from scratch in Java (insert, search, startsWith, autocomplete, delete) with interactive animations, a live playground, and memory diagrams.",
+    read: "09 MIN",
+    href: "/blog/data-structures-and-algorithms/trie",
+  },
+  {
+    id: "40",
+    date: "DEC 29, 2026",
+    isoDate: "2026-12-29",
+    tag: "DSA • LEETCODE",
+    topicGroup: "Data Structures & Algorithms",
+    title: "Implement Trie (Prefix Tree) in Java — LeetCode #208 (Animated)",
+    excerpt:
+      "Step through LeetCode #208's official 'apple' / 'app' test sequence with an interactive animation, clean shared findNode() helper, and O(L) analysis.",
+    read: "06 MIN",
+    href: "/blog/data-structures-and-algorithms/implement-trie-prefix-tree",
+  },
+  {
+    id: "41",
+    date: "DEC 29, 2026",
+    isoDate: "2026-12-29",
+    tag: "DSA • LEETCODE",
+    topicGroup: "Data Structures & Algorithms",
+    title: "Design Add & Search Words Data Structure in Java — LeetCode #211 (Animated)",
+    excerpt:
+      "Solve LeetCode #211 by combining a Trie with backtracking DFS for '.' wildcards—featuring an animated backtracking trace and full WordDictionary.java solution.",
+    read: "06 MIN",
+    href: "/blog/data-structures-and-algorithms/design-add-and-search-words-data-structure",
+  },
 ];
 
 const TOPICS = [
-  { name: "All", count: 38 },
+  { name: "All", count: 41 },
   { name: "Creational Patterns", count: 2 },
   { name: "Structural Patterns", count: 1 },
   { name: "System Design", count: 3 },
@@ -486,7 +522,7 @@ const TOPICS = [
   { name: "React", count: 1 },
   { name: "Spring Boot", count: 2 },
   { name: "Java", count: 12 },
-  { name: "Data Structures & Algorithms", count: 16 },
+  { name: "Data Structures & Algorithms", count: 19 },
 ];
 
 const SINGLETON_HERO_CODE = `public class DatabaseConnectionPool {
