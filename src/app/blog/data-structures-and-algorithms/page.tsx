@@ -218,6 +218,16 @@ const LEETCODE_POSTS: DsaPost[] = [
     read: "06 MIN",
     href: "/blog/data-structures-and-algorithms/design-add-and-search-words-data-structure",
   },
+  {
+    id: "06",
+    date: "JAN 02, 2027",
+    tag: "LEETCODE #347 • MEDIUM",
+    title: "Top K Frequent Elements in Java (Visual Guide)",
+    excerpt:
+      "Step visually through HashMap frequency counting, {freq, num} list packing, descending comparator sorting, and top-k extraction in Java.",
+    read: "06 MIN",
+    href: "/blog/data-structures-and-algorithms/top-k-frequent-elements",
+  },
 ];
 
 const SECTIONS: DsaSection[] = [

@@ -511,10 +511,22 @@ const POSTS: Post[] = [
     read: "06 MIN",
     href: "/blog/data-structures-and-algorithms/design-add-and-search-words-data-structure",
   },
+  {
+    id: "42",
+    date: "JAN 02, 2027",
+    isoDate: "2027-01-02",
+    tag: "DSA • LEETCODE",
+    topicGroup: "Data Structures & Algorithms",
+    title: "Top K Frequent Elements in Java — LeetCode #347 (Visual Guide)",
+    excerpt:
+      "Step visually through HashMap frequency counting, {freq, num} list packing, descending comparator sorting, and top-k extraction in Java.",
+    read: "06 MIN",
+    href: "/blog/data-structures-and-algorithms/top-k-frequent-elements",
+  },
 ];
 
 const TOPICS = [
-  { name: "All", count: 41 },
+  { name: "All", count: 42 },
   { name: "Creational Patterns", count: 2 },
   { name: "Structural Patterns", count: 1 },
   { name: "System Design", count: 3 },
@@ -522,7 +534,7 @@ const TOPICS = [
   { name: "React", count: 1 },
   { name: "Spring Boot", count: 2 },
   { name: "Java", count: 12 },
-  { name: "Data Structures & Algorithms", count: 19 },
+  { name: "Data Structures & Algorithms", count: 20 },
 ];
 
 const SINGLETON_HERO_CODE = `public class DatabaseConnectionPool {

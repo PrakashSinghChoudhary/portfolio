@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#f5f5f5"/>
+  <rect x="24" y="24" width="1232" height="672" rx="16" fill="#fafafa" stroke="#e2e2e2" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="640" y="90" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="38" font-weight="700" fill="#111111" letter-spacing="-1">Top K Frequent Elements: 4-Stage Visual Pipeline</text>
+  <text x="640" y="128" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="19" fill="#555555">nums = [1, 1, 1, 2, 2, 3, 4, 4, 4, 4], k = 2  →  Output: [4, 1]</text>
+
+  <!-- Stage 1: HashMap -->
+  <rect x="64" y="176" width="256" height="456" rx="12" fill="#ffffff" stroke="#dcdcdc" stroke-width="1.5"/>
+  <text x="88" y="216" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#2563eb">1. HASHMAP COUNT</text>
+  <text x="88" y="248" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#111111">num → freq</text>
+
+  <rect x="88" y="276" width="208" height="52" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="192" y="308" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#111111">1  →  3</text>
+
+  <rect x="88" y="340" width="208" height="52" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="192" y="372" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#111111">2  →  2</text>
+
+  <rect x="88" y="404" width="208" height="52" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="192" y="436" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#111111">3  →  1</text>
+
+  <rect x="88" y="468" width="208" height="52" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="192" y="500" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#1d4ed8">4  →  4</text>
+
+  <text x="192" y="576" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#6b7280">getOrDefault(num, 0) + 1</text>
+  <text x="192" y="600" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#4b5563">Time: O(n)</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="322" y1="398" x2="352" y2="398" stroke="#111111" stroke-width="2.5"/>
+  <polygon points="348,392 360,398 348,404" fill="#111111"/>
+
+  <!-- Stage 2: List<int[]> -->
+  <rect x="362" y="176" width="256" height="456" rx="12" fill="#ffffff" stroke="#dcdcdc" stroke-width="1.5"/>
+  <text x="386" y="216" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#7c3aed">2. PACK PAIRS</text>
+  <text x="386" y="248" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#111111">[freq, num]</text>
+
+  <rect x="386" y="276" width="208" height="52" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="490" y="308" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#111111">[3, 1]</text>
+
+  <rect x="386" y="340" width="208" height="52" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="490" y="372" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#111111">[2, 2]</text>
+
+  <rect x="386" y="404" width="208" height="52" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="490" y="436" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#111111">[1, 3]</text>
+
+  <rect x="386" y="468" width="208" height="52" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="490" y="500" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#5b21b6">[4, 4]</text>
+
+  <text x="490" y="576" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#6b7280">[0]=freq  |  [1]=num</text>
+  <text x="490" y="600" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#4b5563">Prepares arr for sorting</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="620" y1="398" x2="650" y2="398" stroke="#111111" stroke-width="2.5"/>
+  <polygon points="646,392 658,398 646,404" fill="#111111"/>
+
+  <!-- Stage 3: Sort Descending -->
+  <rect x="660" y="176" width="256" height="456" rx="12" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="684" y="216" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#059669">3. SORT DESCENDING</text>
+  <text x="684" y="248" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#111111">b[0] - a[0]</text>
+
+  <rect x="684" y="276" width="208" height="52" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+  <text x="788" y="308" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#065f46">idx 0: [4, 4]  ★</text>
+
+  <rect x="684" y="340" width="208" height="52" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+  <text x="788" y="372" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#065f46">idx 1: [3, 1]  ★</text>
+
+  <rect x="684" y="404" width="208" height="52" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
+  <text x="788" y="436" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" fill="#9ca3af">idx 2: [2, 2]</text>
+
+  <rect x="684" y="468" width="208" height="52" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
+  <text x="788" y="500" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" fill="#9ca3af">idx 3: [1, 3]</text>
+
+  <text x="788" y="576" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#047857">Top k = 2 sit at idx 0 &amp; 1</text>
+  <text x="788" y="600" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#4b5563">Time: O(u log u)</text>
+
+  <!-- Arrow 3->4 -->
+  <line x1="918" y1="398" x2="948" y2="398" stroke="#111111" stroke-width="2.5"/>
+  <polygon points="944,392 956,398 944,404" fill="#111111"/>
+
+  <!-- Stage 4: Result res[k] -->
+  <rect x="958" y="176" width="258" height="456" rx="12" fill="#111111"/>
+  <text x="982" y="216" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#6ee7b7">4. EXTRACT arr.get(i)[1]</text>
+  <text x="982" y="248" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#ffffff">int[] res = new int[2]</text>
+
+  <rect x="982" y="294" width="210" height="64" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="2"/>
+  <text x="1087" y="320" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#a7f3d0">res[0] = arr.get(0)[1]</text>
+  <text x="1087" y="346" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="20" font-weight="700" fill="#ffffff">4</text>
+
+  <rect x="982" y="376" width="210" height="64" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="2"/>
+  <text x="1087" y="402" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#a7f3d0">res[1] = arr.get(1)[1]</text>
+  <text x="1087" y="428" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="20" font-weight="700" fill="#ffffff">1</text>
+
+  <rect x="982" y="486" width="210" height="64" rx="10" fill="#262626"/>
+  <text x="1087" y="514" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#9ca3af">RETURN VALUE</text>
+  <text x="1087" y="538" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="20" font-weight="700" fill="#6ee7b7">[ 4, 1 ]</text>
+
+  <text x="1087" y="600" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#d1d5db">Takes [1] (key), not [0] (freq)!</text>
+</svg>
